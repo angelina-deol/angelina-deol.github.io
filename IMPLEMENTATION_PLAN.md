@@ -105,6 +105,15 @@ proceeding.
 
 ------------------------------------------------------------------------
 
+## 1B. Project showcase and skill exploration
+
+See "Skill exploration" and "Project showcase" in `DESIGN_SPEC.md`.
+Normal page scroll only. Build with CSS, `IntersectionObserver` and
+small React components; no animation library. Every demo must pause
+off-screen, offer a pause control and respect `prefers-reduced-motion`.
+
+------------------------------------------------------------------------
+
 ## 2. Prepare and validate 3D assets
 
 ### Goal
@@ -121,8 +130,7 @@ Assemble a cohesive workstation from lightweight GLB assets.
     -   Lamp shade/bulb or light-emitting component, if included.
     -   Monitor screen.
     -   Coco's rig/animation parts, if the model is rigged.
-5.  The piano/keyboard, if present in the scene, is decorative only. Do
-    not prepare it for playable notes or key input.
+5.  The scene has no piano or piano keyboard.
 6.  If a model is missing, ask Angelina whether to source, substitute or
     omit it. Do not silently introduce unrelated props.
 7.  Optimize assets and textures.
@@ -147,7 +155,7 @@ public/
 -   [ ] Interactive meshes can be selected independently where needed.
 -   [ ] File sizes are reasonable.
 -   [ ] License information is recorded.
--   [ ] Coco model has an appropriate idle/sleeping pose or animation.
+-   [ ] Coco model has an appropriate sitting pose.
 -   [ ] DJ controller jog wheels can rotate independently, or a simple
     visual substitute is possible.
 -   [ ] Lamp can be represented as on/off through its mesh material
@@ -171,8 +179,7 @@ Match the approved composition before adding any interactive behavior.
 3.  Load the GLB models.
 4.  Set up an orthographic or orthographic-like camera.
 5.  Position the desk, chair, monitor, keyboard, mouse, DJ controller,
-    lamp and Coco. Include a decorative piano/keyboard only if it is
-    part of the approved final composition.
+    lamp and Coco.
 6.  Set the scene background, lighting, shadows and contact shadows.
 7.  Tune scale, object spacing and camera framing.
 8.  Ensure the scene looks good at the intended desktop hero size.
@@ -196,18 +203,16 @@ src/
       sceneConfig.ts
 ```
 
-This is a suggested structure; combine files when that is simpler. Do
-not create a `Piano.tsx` interaction component.
+This is a suggested structure; combine files when that is simpler.
 
 ### Acceptance criteria
 
 -   Scene composition matches the design specification.
 -   No microphone is visible.
 -   DJ controller is present but does not dominate the scene.
--   Coco is clearly recognizable as a black pug, sleeping beside the
-    desk.
+-   Coco is clearly recognizable as a black pug, sitting on the rug
+    beside the chair.
 -   Lamp is visible and its illuminated state can be represented.
--   Any piano/keyboard in the scene is decorative and non-interactive.
 -   No unnecessary room environment or extra props.
 -   Lighting, shadows and materials are cohesive.
 -   Scene does not block the rest of the page while loading.
@@ -224,10 +229,8 @@ next.
 
 ### 4A. Pet Coco
 
-**Behavior** 1. Coco starts in a sleeping idle pose. 2. Clicking/tapping
-Coco triggers a short wake-up response. 3. Coco opens her eyes and wags
-her tail or moves her head. 4. A small heart or subtle visual response
-appears. 5. Coco returns to sleep.
+**Behavior** 1. Coco sits beside the chair. 2. Clicking/tapping her
+triggers a small bounce and head tilt. 3. A heart appears briefly.
 
 **Implementation notes** - Prefer existing model animations if
 available. - If the model has no rig, use a small transform animation
@@ -270,8 +273,8 @@ Suggested accessible label: `Listen to my latest mix`.
 **Behavior** 1. Clicking/tapping the floor lamp toggles between Light
 Mode and Night Mode. 2. Light Mode is the default on initial page
 load: - Bright scene background. - Normal ambient/environment
-lighting. - Floor lamp is visibly off. 3. Night Mode: - Dim the
-environment and scene background. - Turn on the floor lamp. - Create a
+lighting. - Floor lamp is visibly off. 3. Night Mode: - Switch
+the whole website to its dark theme. - Swap in the lit lamp model. - Turn on the floor lamp. - Create a
 warm, localized pool of light around the desk and Coco. - Preserve
 enough visibility and contrast to recognize and interact with the scene.
 4. Transition smoothly between modes. 5. The lamp shade/bulb should
@@ -383,8 +386,7 @@ full navigation game, physics or unnecessary controls.
 -   [ ] Both lighting modes preserve readability and usability.
 -   [ ] No audio autoplays.
 -   [ ] No microphone is present in the scene.
--   [ ] No piano playback or piano-key interaction exists.
--   [ ] Any piano/keyboard visible in the scene is decorative only.
+-   [ ] No piano or piano keyboard is present in the scene.
 -   [ ] No major console errors.
 -   [ ] No missing GLB files or textures.
 -   [ ] WebGL fallback works.

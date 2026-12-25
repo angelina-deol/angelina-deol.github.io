@@ -21,7 +21,7 @@ The portfolio should communicate:
     thoughtful products.
 -   **Second:** Creative developer with interests in music, DJing, game design and visual aesthetics.
 -   **Third:** A personable individual, represented by small details
-    such as Coco, her sleeping black pug.
+    such as Coco, her black pug.
 
 The 3D scene should add personality without making the website difficult
 to navigate or turning the portfolio into a game.
@@ -75,6 +75,18 @@ Use a natural, confident description such as:
 Avoid positioning Angelina primarily as a DJ, musician, game developer
 or designer. Those interests should add personality, while the projects
 and experience establish engineering credibility.
+
+### Primary Website Reference
+
+**Sierra McRay --- https://www.sierramcray.site/**
+
+Use it as the reference for scrolling feel, large self-playing project
+previews, skill categories, and depth without clutter. The page scrolls
+normally: no pinned sections, scroll hijacking or camera transitions.
+
+**Important:** Do not reproduce her composition, illustrations, widget
+designs, animation sequences or code. The result should feel
+unmistakably like Angelina's portfolio.
 
 ### Overall aesthetic
 
@@ -136,13 +148,11 @@ The scene should include:
     with a small code snippet. Do not use tiny unreadable fake UI; keep
     it simple and recognizable.
 4.  **Keyboard and mouse** --- understated supporting objects.
-5.  **DJ controller** --- visible on the desk, with two jog wheels and a
+5.  **DJ controller** --- on the desk to the left of the monitor, with two jog wheels and a
     few controls.
-6.  **Floor lamp** --- positioned beside or behind the desk, with a
-    visible switch or touch control for toggling the scene between light
-    and night modes.
-7.  **Coco** --- a small sleeping black pug curled up on the floor
-    beside the desk.
+6.  **Floor lamp** --- to the right of the desk. Toggles the website
+    between light and night modes.
+7.  **Coco** --- a black pug sitting on the rug beside the chair.
 8.  **Small personal details** --- optional and limited. Avoid clutter.
 
 ### Explicit exclusions
@@ -175,16 +185,12 @@ Only three interactions are required for the initial release:
 
 #### A. Pet Coco
 
--   Coco begins asleep beside the desk.
--   On click/tap, Coco wakes slightly, opens her eyes and performs a
-    small tail wag or head movement.
--   Show a small heart or subtle visual response.
--   Coco returns to her sleeping idle animation.
+-   Coco sits beside the chair. Her model has no rig, so there is no
+    sleeping or waking animation.
+-   On click/tap she does a small bounce and head tilt, and a heart
+    appears.
 -   Keep the interaction short and charming, not a complex pet
     simulation.
--   If no rigged model/animation is available, use a simple, tasteful
-    animation or static fallback rather than spending excessive time
-    building a character rig.
 
 Suggested accessible label: `Pet Coco`.
 
@@ -210,8 +216,9 @@ Suggested accessible label: `Listen to my latest mix`.
     **Night Mode**.
 -   In Light Mode, use the normal bright scene background and ambient
     lighting; the lamp is off.
--   In Night Mode, dim the scene environment and background, turn on the
-    lamp, and create a warm pool of light around the desk and Coco.
+-   In Night Mode, switch the whole website to its dark theme, swap in
+    the lit lamp model, and create a warm pool of light around the desk
+    and Coco.
 -   The transition should be smooth and visually clear, but brief.
 -   The lamp should visibly change state (emissive shade or bulb, plus
     appropriate scene lighting).
@@ -238,12 +245,14 @@ Suggested accessible label: `Toggle light and night mode`.
 
 ## 5. Website information architecture
 
-Keep the rest of the site conventional and easy to scan.
+Page order: hero with workstation, selected work, experience, about,
+contact. The page scrolls normally throughout. Keep it easy to scan.
 
 ### Navigation
 
 -   Angelina Deol wordmark/name.
 -   Work
+-   Experience
 -   About
 -   Résumé (opens/downloads PDF)
 -   Optional Contact link if it fits without crowding.
@@ -271,6 +280,26 @@ Suggested copy:
 
 A short UIUC reference may be included if useful, but avoid making the
 hero too text-heavy.
+
+### Skill exploration
+
+A small control above the projects (All, Software engineering, AI &
+technology) emphasizes matching highlights, technologies and experience
+and softens the rest. It never hides content. Add Game Design and Music
+& Creative Technology only once there are projects to show for them.
+
+### Project showcase
+
+-   Each featured project has one large stage with its own animated,
+    interactive demo of how it works, plus a view of the real app.
+-   Cards rise into place as they enter; demos play only while on
+    screen, can be paused, and stop when the visitor takes over.
+-   Demos are labelled as illustrations and never imply real results.
+-   Aurivo: a waveform sweeps into a spectrogram with model attention.
+-   InterviewOS: a line of the candidate's own material becomes an
+    interview question, across its three modes.
+-   SoundCheck: compact placeholder until its details are supplied.
+-   Reduced motion: no autoplay or entrance movement, same content.
 
 ### Selected work
 
@@ -454,10 +483,10 @@ The portfolio is ready for initial deployment when:
 -   [ ] No microphone is present.
 -   [ ] DJ controller is compact and does not dominate the workstation.
 -   [ ] No piano or piano keyboard is present in the workstation scene.
--   [ ] Coco is visibly a sleeping black pug.
+-   [ ] Coco is clearly recognizable as a black pug.
 -   [ ] Coco interaction works or has a graceful static fallback.
 -   [ ] Floor lamp toggles cleanly between Light Mode and Night Mode.
--   [ ] Night Mode visibly dims the scene and creates a warm pool of lamp light.
+-   [ ] Night Mode darkens the whole website and creates a warm pool of lamp light.
 -   [ ] DJ mix player works with the supplied mix or displays a clear
     placeholder.
 -   [ ] No audio autoplays.

@@ -37,18 +37,15 @@ These documents are the source of truth for the project.
 
 ### Primary Website Reference
 
-**Aslan Wang --- https://www.aslanwang.me/**
+**Sierra McRay --- https://www.sierramcray.site/**
 
-Use this website as the primary reference for: - Clean, minimal
-portfolio layout. - How the 3D environment is integrated into the hero
-section. - Balance between personal branding, whitespace and 3D
-visuals. - Subtle interactions and animations. - Simple navigation and
-recruiter-friendly information hierarchy. - Making a portfolio feel
-personal without overwhelming visitors.
+Use it as the reference for scrolling feel, large self-playing project
+previews, skill categories, and depth without clutter. The page scrolls
+normally: no pinned sections, scroll hijacking or camera transitions.
 
-**Important:** Do not reproduce Aslan's living room, environment,
-objects, assets, colour scheme or exact layout. Use it strictly as
-inspiration for the overall design philosophy and presentation.
+**Important:** Do not reproduce her composition, illustrations, widget
+designs, animation sequences or code. The result should feel
+unmistakably like Angelina's portfolio.
 
 ### Our Original Concept
 
@@ -58,13 +55,14 @@ polished isometric game environments.
 The workstation should represent Angelina's combination of software
 engineering, music, DJing and personal interests.
 
-Its interactive elements are limited to: 1. Pet Coco (sleeping black
-pug). 2. Listen to DJ Andie's latest mix. 3. Toggle the floor lamp
-between Light Mode and Night Mode.
+Its interactive elements are limited to: 1. Pet Coco (a black pug
+sitting on the rug beside the chair). 2. Listen to DJ Andie's latest
+mix. 3. Toggle the floor lamp, which switches the whole website between
+Light Mode and Night Mode.
 
 The monitor should display a VS Code-inspired coding environment.
 
-Any piano or keyboard included in the scene is decorative only.
+There is no piano or piano keyboard in the scene.
 
 ### Visual Design Rules
 
@@ -83,10 +81,6 @@ Any piano or keyboard included in the scene is decorative only.
 -   Avoid generic AI-generated portfolio aesthetics.
 -   Do not introduce a new visual concept without asking Angelina.
 
-**Design philosophy: Take inspiration from Aslan's simplicity, not his
-visual identity. The final result should feel unmistakably like
-Angelina's portfolio.**
-
 ------------------------------------------------------------------------
 
 ## 3. 3D Workstation Requirements
@@ -95,11 +89,10 @@ The workstation has exactly three interactive features:
 
 ### A. Pet Coco
 
--   Coco is a sleeping black pug beside the desk.
--   On click/tap, Coco wakes slightly, opens her eyes and performs a
-    small tail wag or head movement.
--   A small heart or subtle visual response may appear.
--   Coco returns to her sleeping idle animation.
+-   Coco is a black pug sitting beside the chair on the rug. Her model
+    has no rig, so she has no sleeping or waking animation.
+-   On click/tap she does a small bounce and head tilt, and a heart
+    appears.
 -   Keep the interaction short and charming, not a complex pet
     simulation.
 
@@ -122,8 +115,9 @@ The workstation has exactly three interactive features:
 -   Light Mode is the default on initial page load.
 -   Light Mode: bright scene background, normal ambient lighting and
     visibly unlit floor lamp.
--   Night Mode: dimmed environment, illuminated lamp and a warm pool of
-    light around the desk and Coco.
+-   Night Mode: the whole website switches to its dark theme, the lit
+    lamp model replaces the unlit one, and warm light falls around the
+    desk and Coco.
 -   Use a smooth, brief transition.
 -   Preserve enough visibility and contrast to recognize and interact
     with the scene.
@@ -133,10 +127,8 @@ The workstation has exactly three interactive features:
 ### Explicit restrictions
 
 -   No microphone.
--   No interactive piano or piano-key playback.
--   Any piano/keyboard visible in the scene is decorative only.
+-   No piano or piano keyboard, decorative or interactive.
 -   No oversized DJ equipment.
--   No full-size grand piano.
 -   No floating island, full navigable room or elaborate game world.
 -   No character avatar.
 -   No mandatory WASD controls or game-like navigation.
