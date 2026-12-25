@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
-import { screenCorners } from './sceneConfig'
+import { palette, screenCorners } from './sceneConfig'
 
 const KEYWORD = '#c586c0'
 const NAME = '#9cdcfe'
@@ -37,7 +37,7 @@ function drawEditor() {
   rect('#252526', 72, 0, 952, 58) // tabs
   rect('#1e1e1e', 72, 0, 260, 58)
   rect('#b96d54', 72, 0, 260, 4)
-  rect('#007acc', 0, 568, 1024, 32) // status bar
+  rect(palette.monitor, 0, 568, 1024, 32) // status bar
 
   ctx.textBaseline = 'middle'
   ctx.font = '26px Menlo, Consolas, monospace'

@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import * as THREE from 'three'
 import { MonitorScreen } from './MonitorScreen'
 import { playClick } from '../../sounds'
-import { models, placement, rugColor, views } from './sceneConfig'
+import { models, palette, placement, views } from './sceneConfig'
 import type { ViewName } from './sceneConfig'
 
 export type WorkstationSceneProps = {
@@ -351,32 +351,78 @@ function Lamp({ dark }: { dark: boolean }) {
   )
 }
 
+/** The material colour that ends up as `target` on screen under the scene's lights and tone mapping. */
+function materialColor(target: string) {
+  const { r, g, b } = new THREE.Color(target)
+  const beforeLight = (channel: number) => (channel + 0.04) / 1.41
+  return new THREE.Color(beforeLight(r), beforeLight(g), beforeLight(b))
+}
+
 /**
- * The desk model is a single mesh with one texture, so the rug is picked out in the shader:
- * the strongly red surface at floor level. Its pile keeps the light and dark of the texture.
+ * The desk model is a single mesh with one texture, so its parts are picked out in the shader,
+ * by where they are and by the strong red of the original texture. The model file is untouched.
  */
-function tintRug(scene: THREE.Object3D) {
+function recolorDesk(scene: THREE.Object3D) {
   scene.traverse((object) => {
     if (!(object instanceof THREE.Mesh)) return
     const material = object.material as THREE.MeshStandardMaterial
     material.onBeforeCompile = (shader) => {
-      shader.uniforms.rugColor = { value: new THREE.Color(rugColor) }
+      shader.uniforms.rugColor = { value: materialColor(palette.rug) }
+      shader.uniforms.incenseColor = { value: materialColor(palette.incense) }
+      shader.uniforms.monitorColor = { value: materialColor(palette.monitor) }
       shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying float vFloorHeight;')
+        .replace('#include <common>', '#include <common>\nvarying vec3 vPlace;')
         .replace(
           '#include <begin_vertex>',
-          '#include <begin_vertex>\nvFloorHeight = (modelMatrix * vec4(transformed, 1.0)).y;',
+          '#include <begin_vertex>\nvPlace = (modelMatrix * vec4(transformed, 1.0)).xyz;',
         )
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nuniform vec3 rugColor;\nvarying float vFloorHeight;')
+        .replace(
+          '#include <common>',
+          `#include <common>
+          uniform vec3 rugColor;
+          uniform vec3 incenseColor;
+          uniform vec3 monitorColor;
+          varying vec3 vPlace;
+          float within(vec3 low, vec3 high) {
+            return step(low.x, vPlace.x) * step(low.y, vPlace.y) * step(low.z, vPlace.z)
+              * step(vPlace.x, high.x) * step(vPlace.y, high.y) * step(vPlace.z, high.z);
+          }`,
+        )
         .replace(
           '#include <map_fragment>',
           `#include <map_fragment>
-          float redness = 1.0 - smoothstep(0.08, 0.2, diffuseColor.g / max(diffuseColor.r, 0.001));
-          float isRug = redness * smoothstep(0.05, 0.15, diffuseColor.r) * step(vFloorHeight, 0.025);
-          // Average red of the original texture (0.76), adjusted per channel for the scene's
-          // lighting so that the sunlit rug appears on screen as rugColor
-          diffuseColor.rgb = mix(diffuseColor.rgb, rugColor * diffuseColor.r / vec3(0.99, 0.91, 0.8), isRug);`,
+          float red = diffuseColor.r;
+          float hue = diffuseColor.g / max(red, 0.001);
+          float isRed = (1.0 - smoothstep(0.08, 0.2, hue)) * smoothstep(0.05, 0.15, red);
+          // Includes the darker red shading that the texture has around the chair's wheels
+          float isRug = (1.0 - smoothstep(0.2, 0.3, hue)) * smoothstep(0.01, 0.04, red) * step(vPlace.y, 0.025);
+          float isIncense = isRed * within(vec3(0.28, 0.334, 0.28), vec3(0.36, 0.42, 0.46));
+          // The foot meets the desk top, so there only its orange counts as monitor
+          float isMonitor = within(vec3(0.23, 0.334, -0.145), vec3(0.315, 0.62, 0.185))
+            * max(step(0.338, vPlace.y), smoothstep(0.3, 0.45, red));
+          // Flecks of red that the texture leaves on the chair and desk legs
+          float isStray = isRed * step(vPlace.y, 0.3) * (1.0 - isRug);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.06, 0.022, 0.012), isStray);
+          // A purple smudge on the desk top behind the monitor becomes wood
+          float isSmudge = within(vec3(0.2, 0.33, -0.3), vec3(0.42, 0.338, 0.0))
+            * smoothstep(0.6, 1.0, diffuseColor.b / max(diffuseColor.g, 0.001)) * smoothstep(0.03, 0.06, red);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.226, 0.066, 0.029), isSmudge);
+          // 0.76 and 0.78 are the average reds there; dividing keeps the texture's light and dark
+          diffuseColor.rgb = mix(diffuseColor.rgb, rugColor * red / 0.76, isRug);
+          diffuseColor.rgb = mix(diffuseColor.rgb, incenseColor * red / 0.78, isIncense);
+          diffuseColor.rgb = mix(diffuseColor.rgb, monitorColor, isMonitor);`,
+        )
+        .replace(
+          '#include <roughnessmap_fragment>',
+          `#include <roughnessmap_fragment>
+          roughnessFactor = mix(roughnessFactor, 0.92, isIncense); // matte ceramic
+          roughnessFactor = mix(roughnessFactor, 0.5, isMonitor); // satin casing`,
+        )
+        .replace(
+          '#include <metalnessmap_fragment>',
+          `#include <metalnessmap_fragment>
+          metalnessFactor *= 1.0 - max(isIncense, isMonitor);`,
         )
     }
     material.needsUpdate = true
@@ -385,7 +431,7 @@ function tintRug(scene: THREE.Object3D) {
 
 function Desk({ children, onReady }: { children: ReactNode; onReady: () => void }) {
   const scene = useModel(models.workstation)
-  useLayoutEffect(() => tintRug(scene), [scene])
+  useLayoutEffect(() => recolorDesk(scene), [scene])
   useEffect(onReady, [onReady])
   return (
     <>

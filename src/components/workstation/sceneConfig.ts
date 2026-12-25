@@ -9,8 +9,12 @@ export const models = {
   lampOn: '/models/lamp-on.glb',
 }
 
-/** How the rug looks in Light Mode where the sun reaches it. */
-export const rugColor = '#b8735c'
+/** Colours as they appear on screen in Light Mode, where the sun reaches them. */
+export const palette = {
+  rug: '#a4ad98', // muted sage
+  incense: '#bd8068', // dusty terracotta
+  monitor: '#514b43', // dark espresso
+}
 
 /** `frame` is the world-space area that must always stay in view. */
 export const views = {
