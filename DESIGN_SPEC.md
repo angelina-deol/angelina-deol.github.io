@@ -293,8 +293,9 @@ There is no "Selected work" heading and no skill filter.
 
 -   Each featured project has one large stage with its own animated,
     interactive demo of how it works, plus a view of the real app.
--   Cards rise into place as they enter; demos play only while on
-    screen, can be paused, and stop when the visitor takes over.
+-   Cards stay still, with no entrance or floating movement. Demos play
+    only while on screen, can be paused, and stop when the visitor takes
+    over.
 -   Demos are labelled as illustrations and never imply real results.
 -   Aurivo: a waveform sweeps into a spectrogram with model attention.
 -   InterviewOS: a line of the candidate's own material becomes an

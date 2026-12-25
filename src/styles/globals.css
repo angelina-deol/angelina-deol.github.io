@@ -943,17 +943,6 @@ input[type='range'] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .project {
-    opacity: 0;
-    transform: translateY(3rem);
-    transition: opacity 0.7s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .project.is-entered {
-    opacity: 1;
-    transform: none;
-  }
-
   .scroll-prompt span {
     animation: nudge 1.8s ease-in-out infinite;
   }

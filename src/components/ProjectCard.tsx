@@ -16,14 +16,13 @@ export function ProjectCard({ project }: { project: Project }) {
   const { id, name, summary, tags, screenshot, github, live, placeholder } = project
   const Demo = demos[id]
   const reducedMotion = useReducedMotion()
-  const [cardRef, entered] = useInView<HTMLElement>({ once: true, threshold: 0.08 })
   const [stageRef, onScreen] = useInView<HTMLDivElement>({ threshold: 0.35 })
   const [showApp, setShowApp] = useState(false)
   const [paused, setPaused] = useState(false)
   const playing = onScreen && !paused && !reducedMotion && !showApp
 
   return (
-    <article ref={cardRef} id={id} className={`project${entered ? ' is-entered' : ''}${placeholder ? ' is-placeholder' : ''}`}>
+    <article id={id} className={placeholder ? 'project is-placeholder' : 'project'}>
       {Demo && screenshot && (
         <div ref={stageRef} className={`stage stage-${id}`}>
           <div className="stage-content">
