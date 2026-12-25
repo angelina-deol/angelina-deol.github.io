@@ -217,8 +217,30 @@ function Hotspot({ label, position, size, labelHeight, onSelect }: HotspotProps)
   )
 }
 
+/** Turns the controller's bright orange details into antique ochre. */
+function recolorController(scene: THREE.Object3D) {
+  scene.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return
+    const material = object.material as THREE.MeshStandardMaterial
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.hardwareColor = { value: materialColor(palette.hardware) }
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform vec3 hardwareColor;')
+        .replace(
+          '#include <map_fragment>',
+          `#include <map_fragment>
+          float isOrange = (1.0 - smoothstep(0.45, 0.6, diffuseColor.g / max(diffuseColor.r, 0.001)))
+            * smoothstep(0.08, 0.16, diffuseColor.r);
+          diffuseColor.rgb = mix(diffuseColor.rgb, hardwareColor, isOrange);`,
+        )
+    }
+    material.needsUpdate = true
+  })
+}
+
 function DJController({ playing }: { playing: boolean }) {
   const scene = useModel(models.djController)
+  useLayoutEffect(() => recolorController(scene), [scene])
   const { position, scale, rotationY } = placement.djController
   const wheels = useMemo(
     () =>
@@ -371,9 +393,9 @@ function recolorDesk(scene: THREE.Object3D) {
     if (!(object instanceof THREE.Mesh)) return
     const material = object.material as THREE.MeshStandardMaterial
     material.onBeforeCompile = (shader) => {
-      shader.uniforms.rugColor = { value: materialColor(palette.rug, 0.022) }
+      shader.uniforms.rugColor = { value: materialColor(palette.rug, 0.012) }
       shader.uniforms.incenseColor = { value: materialColor(palette.incense) }
-      shader.uniforms.monitorColor = { value: materialColor(palette.monitor, 0.022, 0.9) }
+      shader.uniforms.monitorColor = { value: materialColor(palette.monitor, 0.012, 0.9) }
       shader.uniforms.standColor = { value: materialColor(palette.monitorStand) }
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vPlace;')
@@ -412,9 +434,11 @@ function recolorDesk(scene: THREE.Object3D) {
           // Flecks of red that the texture leaves on the chair and desk legs
           float isStray = isRed * step(vPlace.y, 0.3) * (1.0 - isRug);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.06, 0.022, 0.012), isStray);
-          // A purple smudge on the desk top behind the monitor becomes wood
+          // A purple smudge that the texture has on the desk top becomes wood
           float isSmudge = within(vec3(0.2, 0.33, -0.3), vec3(0.42, 0.338, 0.0))
             * smoothstep(0.6, 1.0, diffuseColor.b / max(diffuseColor.g, 0.001)) * smoothstep(0.03, 0.06, red);
+          // So do specks of orange elsewhere on it
+          isSmudge = max(isSmudge, isRed * step(0.33, vPlace.y) * step(vPlace.y, 0.338) * (1.0 - max(isIncense, isMonitor)));
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.226, 0.066, 0.029), isSmudge);
           // 0.76 and 0.78 are the average reds there; dividing keeps the texture's light and dark
           diffuseColor.rgb = mix(diffuseColor.rgb, rugColor * red / 0.76, isRug);

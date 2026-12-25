@@ -113,12 +113,12 @@ consistency:
   Warm accent      `#B96D54`          Small highlights
   Soft blue        `#C9DDE0`          3D scene backdrop
   Dark object      `#242426`          Chair, controller and details
-  Wine burgundy    `#702D43`          Rug, the scene's dominant accent
-  Warm marigold    `#D9A441`          Incense props, matte ceramic
-  Deep teal        `#397D80`          Monitor frame
-  Dark charcoal    `#343536`          Monitor stand
+  Heritage teal    `#17443F`          Rug and monitor frame, the scene's defining accent
+  Dark bronze      `#3F3226`          Monitor stand
+  Burnt clay       `#A87552`          Incense props, matte ceramic
+  Antique ochre    `#B69A68`          Tiny hardware accents on the DJ controller
 
-The last four are applied as material overrides on the original model
+The last four are applied as material overrides on the original models
 (`palette` in `sceneConfig.ts`), as seen on screen in Light Mode.
 
 Do not force all colours into every section. Keep the website mostly

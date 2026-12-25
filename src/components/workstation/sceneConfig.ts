@@ -9,12 +9,15 @@ export const models = {
   lampOn: '/models/lamp-on.glb',
 }
 
+const heritageTeal = '#17443f'
+
 /** Colours as they appear on screen in Light Mode, where the sun reaches them. */
 export const palette = {
-  rug: '#702d43', // wine burgundy
-  incense: '#d9a441', // warm marigold
-  monitor: '#397d80', // deep teal
-  monitorStand: '#343536', // dark charcoal
+  rug: heritageTeal,
+  monitor: heritageTeal,
+  monitorStand: '#3f3226', // dark bronze
+  incense: '#a87552', // burnt clay
+  hardware: '#b69a68', // antique ochre, for the DJ controller's faders
 }
 
 /** `frame` is the world-space area that must always stay in view. */
