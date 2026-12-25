@@ -342,7 +342,9 @@ Layout follows the structure of Sierra McRay's about section: name,
 text, aspiration, self-scrolling tech stack (with arrows and a pause
 button), résumé and contact cards, and a photo on the right. It uses
 Angelina's own content and styling. The Contact section is hidden while
-About Me is open, because the cards already cover it.
+About Me is open, because the cards already cover it. The section is
+sized so that all of it, links included, fits one screen; opening it
+brings it fully into view.
 
 Keep the text short and human. Mention interests such as music, DJing,
 dance, game design and visual creativity without turning the section

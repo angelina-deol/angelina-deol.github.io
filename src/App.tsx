@@ -70,7 +70,8 @@ function App() {
         <Hero onSeeWork={() => goToSection('projects')}>
           <Workstation dark={dark} onToggleTheme={toggleTheme} />
         </Hero>
-        <Sections active={section} onSelect={selectSection} panels={panels} />
+        {/* About Me is sized to fit one screen, so bring all of it into view */}
+        <Sections active={section} onSelect={(id) => (id === 'about' ? goToSection(id) : selectSection(id))} panels={panels} />
         {!onAbout && <Contact />}
       </main>
       <Footer />
