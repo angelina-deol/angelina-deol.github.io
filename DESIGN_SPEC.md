@@ -304,10 +304,9 @@ There is no "Selected work" heading and no skill filter.
 
 ### Selected work
 
-Use clean project cards with: - Project name. - One-sentence problem /
-purpose. - Role and timeframe where relevant. - Technology tags. -
-Project image or screenshot. - Links to case study, live demo and GitHub
-where available.
+Order: InterviewOS, Aurivo, SoundCheck. Each card shows only the demo
+stage, the project name, a one-line tagline, and the live demo and
+GitHub links where available. A whole card fits on one screen.
 
 Prioritize projects with meaningful engineering substance. Do not imply
 that every project is production-ready or deployed if it is not.

@@ -12,7 +12,7 @@ const demos: Record<string, ComponentType<{ playing: boolean; onTakeOver: () => 
 }
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { id, name, summary, timeframe, highlights, tags, screenshot, github, live, placeholder } = project
+  const { id, name, summary, screenshot, github, live, placeholder } = project
   const Demo = demos[id]
   const reducedMotion = useReducedMotion()
   const [cardRef, entered] = useInView<HTMLElement>({ once: true, threshold: 0.08 })
@@ -59,38 +59,23 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="project-body">
         <div className="project-title">
           <h3>{name}</h3>
-          {timeframe && <p className="meta">{timeframe}</p>}
+          {(live || github) && (
+            <ul className="link-list">
+              {live && (
+                <li>
+                  <a href={live} target="_blank" rel="noreferrer" aria-label={`${name} live demo`}>Live demo</a>
+                </li>
+              )}
+              {github && (
+                <li>
+                  <a href={github} target="_blank" rel="noreferrer" aria-label={`${name} on GitHub`}>GitHub</a>
+                </li>
+              )}
+            </ul>
+          )}
         </div>
         <p className="project-summary">{summary}</p>
         {placeholder && <p className="meta">In progress. Full write-up coming soon.</p>}
-        {highlights.length > 0 && (
-          <ul className="highlights">
-            {highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        )}
-        {tags.length > 0 && (
-          <ul className="tags" aria-label="Technologies">
-            {tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
-        )}
-        {(live || github) && (
-          <ul className="link-list">
-            {live && (
-              <li>
-                <a href={live} target="_blank" rel="noreferrer" aria-label={`${name} live demo`}>Live demo</a>
-              </li>
-            )}
-            {github && (
-              <li>
-                <a href={github} target="_blank" rel="noreferrer" aria-label={`${name} on GitHub`}>GitHub</a>
-              </li>
-            )}
-          </ul>
-        )}
       </div>
     </article>
   )
