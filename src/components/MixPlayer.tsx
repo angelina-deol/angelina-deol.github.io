@@ -97,7 +97,7 @@ export function MixPlayer({ playRequest, playing, floating, onPlayingChange, onS
         <div className="mix-actions">
           {floating && (
             <button type="button" className="pill" onClick={standUp}>
-              Stand up
+              Go Back
             </button>
           )}
           <button type="button" className="icon-button" aria-label="Close player" onClick={onClose}>

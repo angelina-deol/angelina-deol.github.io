@@ -42,22 +42,18 @@ export function About({ contactId }: { contactId?: string }) {
           <p className="about-label">About me</p>
           <h2>{site.name}</h2>
         </div>
-        {/* TODO(Angelina): draft text, edit freely */}
+        {}
         <div className="about-text">
           <p>
-            I study Computer Science at UIUC and like building software people can actually use. Most
-            recently I worked on tools for AI agents at Mamsys.
+            I'm a senior studying Computer Science at UIUC, graduating in May 2027. I enjoy building practical software that solves real-world problems, most recently developing AI agent systems at Mamsys. I'm currently exploring full-time software engineering opportunities after graduation.
           </p>
           <p>
-            Outside of building software, I spend my time DJing, playing guitar and piano, learning
-            new dance choreographies, and exploring game design. I love experimenting with different
-            forms of creativity, whether that’s through music, movement, or making something from
-            scratch.
+            Outside of coding, I DJ, play guitar and piano, dance, and explore game design. I love creating things, whether through technology, music, or movement.
           </p>
         </div>
         <div>
-          <h3 className="about-label">Aspiration</h3>
-          <p className="about-aspiration">Build fun things that make a real-world difference</p>
+          <h3 className="about-label">My Goal</h3>
+          <p className="about-aspiration">Making technology more accessible, practical, and enjoyable for everyone</p>
         </div>
         <TechStack />
         <div id={contactId}>
