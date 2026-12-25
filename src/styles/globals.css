@@ -1,0 +1,25 @@
+/* Colour tokens from DESIGN_SPEC.md, section 3 */
+:root {
+  --color-background: #f4f2ed;
+  --color-surface: #fbfaf7;
+  --color-text: #282827;
+  --color-text-secondary: #77736d;
+  --color-wood: #9a6b4d;
+  --color-accent: #b96d54;
+  --color-soft-blue: #c9dde0;
+  --color-dark-object: #242426;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}

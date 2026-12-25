@@ -1,0 +1,470 @@
+# Portfolio Design Specification
+
+**Owner:** Angelina Deol\
+**Purpose:** Personal portfolio for full-time software engineering
+opportunities and creative-developer positioning.\
+**Primary implementation target:** React + TypeScript + Vite + React
+Three Fiber.\
+**Status:** Design direction approved; content and final assets can be
+refined during implementation.
+
+------------------------------------------------------------------------
+
+## 1. Product vision
+
+Create a clean, recruiter-friendly software engineering portfolio with
+one memorable, playful 3D centerpiece: Angelina's personal workstation.
+
+The portfolio should communicate:
+
+-   **First:** Software engineer who builds useful, technically
+    thoughtful products.
+-   **Second:** Creative developer with interests in music, DJing, game design and visual aesthetics.
+-   **Third:** A personable individual, represented by small details
+    such as Coco, her sleeping black pug.
+
+The 3D scene should add personality without making the website difficult
+to navigate or turning the portfolio into a game.
+
+### Core design principle
+
+**Professional portfolio first; playful interactive detail second.**
+
+A recruiter should be able to understand Angelina's role, scan selected
+projects, review experience and find her résumé/contact details within
+approximately 30 seconds, without interacting with the 3D scene.
+
+------------------------------------------------------------------------
+
+## 2. Audience and goals
+
+### Primary audience
+
+-   Software engineering recruiters and hiring managers.
+-   Early-career engineering teams hiring new-grad candidates.
+-   Technical founders and product-focused engineering teams.
+
+### Primary user goals
+
+1.  Understand who Angelina is and what kind of engineering she does.
+2.  Quickly inspect her strongest projects and technical contributions.
+3.  Review relevant work experience.
+4.  Access résumé, GitHub, LinkedIn and email.
+5.  Optionally explore the 3D workstation and its small interactions.
+
+### Success criteria
+
+-   Main navigation and project links work without 3D.
+-   The website is readable and usable on mobile.
+-   The 3D scene loads progressively and never blocks the page.
+-   The 3D scene has a consistent, polished art direction.
+-   Interactions are discoverable but optional.
+-   No autoplay audio.
+
+------------------------------------------------------------------------
+
+## 3. Brand and visual direction
+
+### Positioning
+
+Use a natural, confident description such as:
+
+> I'm a software engineer and creative developer who enjoys building
+> useful things and exploring what's possible with technology.
+
+Avoid positioning Angelina primarily as a DJ, musician, game developer
+or designer. Those interests should add personality, while the projects
+and experience establish engineering credibility.
+
+### Overall aesthetic
+
+-   Clean, minimal, editorial website layout.
+-   Stylized isometric 3D illustration inspired by polished indie-game
+    environments and product dioramas.
+-   Warm, curated materials rather than a generic programmer aesthetic.
+-   Slightly playful, but not childish or overly gamified.
+-   Generous whitespace and clear typography.
+-   Restrained use of colour; let the 3D scene provide visual interest.
+
+### Suggested palette
+
+Use these as starting tokens and adjust only if needed for visual
+consistency:
+
+  Token            Suggested colour   Use
+  ---------------- ------------------ -------------------------------
+  Background       `#F4F2ED`          Main page background
+  Surface          `#FBFAF7`          Cards and panels
+  Primary text     `#282827`          Headlines and body text
+  Secondary text   `#77736D`          Supporting copy
+  Wood             `#9A6B4D`          Desk and wood details
+  Warm accent      `#B96D54`          Small highlights
+  Soft blue        `#C9DDE0`          3D scene backdrop
+  Dark object      `#242426`          Chair, controller and details
+
+Do not force all colours into every section. Keep the website mostly
+neutral.
+
+### Typography
+
+Use a refined, readable sans-serif as the main typeface. A restrained
+editorial serif may be used for one accent only if it improves the
+design. Avoid decorative fonts, excessive font pairings and oversized
+text that pushes important content below the fold.
+
+------------------------------------------------------------------------
+
+## 4. Hero section and 3D workstation
+
+### Concept
+
+A compact isometric workstation that feels like a carefully art-directed
+scene from a cozy indie game.
+
+It is **not** a full room, island, floating platform, record store or
+elaborate game world. Keep the scene focused on one desk and a few
+meaningful objects.
+
+### Composition
+
+The scene should include:
+
+1.  **Wooden desk** --- central anchor of the composition.
+2.  **Black ergonomic chair** --- positioned naturally in front of the
+    desk.
+3.  **Monitor** --- displays a convincing VS Code-inspired editor screen
+    with a small code snippet. Do not use tiny unreadable fake UI; keep
+    it simple and recognizable.
+4.  **Keyboard and mouse** --- understated supporting objects.
+5.  **DJ controller** --- visible on the desk, with two jog wheels and a
+    few controls.
+6.  **Floor lamp** --- positioned beside or behind the desk, with a
+    visible switch or touch control for toggling the scene between light
+    and night modes.
+7.  **Coco** --- a small sleeping black pug curled up on the floor
+    beside the desk.
+8.  **Small personal details** --- optional and limited. Avoid clutter.
+
+### Explicit exclusions
+
+-   No microphone or microphone boom arm.
+-   No separate large DJ deck that overwhelms the workstation; use a
+    compact DJ controller.
+-   No piano or piano keyboard in the workstation scene.
+-   No excessive shelves, posters, plants, room walls or unrelated
+    props.
+-   No character avatar.
+-   No floating island or platform.
+-   No mandatory WASD controls or game-like navigation.
+-   No elaborate loading screen.
+
+### Camera and rendering
+
+-   Isometric / three-quarter orthographic-style view.
+-   Fixed initial camera angle, with only subtle optional drag/rotation
+    if it does not interfere with usability.
+-   Soft ambient shadows and restrained studio lighting.
+-   Matte or lightly textured materials.
+-   Consistent scale and stylized geometry across all assets.
+-   The scene should be framed to leave enough whitespace around it.
+-   Avoid photorealism; aim for polished, stylized 3D.
+
+### Scene interaction principles
+
+Only three interactions are required for the initial release:
+
+#### A. Pet Coco
+
+-   Coco begins asleep beside the desk.
+-   On click/tap, Coco wakes slightly, opens her eyes and performs a
+    small tail wag or head movement.
+-   Show a small heart or subtle visual response.
+-   Coco returns to her sleeping idle animation.
+-   Keep the interaction short and charming, not a complex pet
+    simulation.
+-   If no rigged model/animation is available, use a simple, tasteful
+    animation or static fallback rather than spending excessive time
+    building a character rig.
+
+Suggested accessible label: `Pet Coco`.
+
+#### B. Listen to the latest DJ mix
+
+-   Clicking/tapping the DJ controller opens a compact audio player.
+-   The player uses an audio file supplied by Angelina (placeholder
+    path: `/audio/dj-andie-mix.mp3`).
+-   Include play/pause, progress, elapsed/total time if available, and
+    volume.
+-   DJ jog wheels may rotate while audio is playing.
+-   LEDs or a small visualizer may respond to the audio, but this is
+    optional.
+-   Do not autoplay.
+-   If the final mix file is not yet supplied, show a clear placeholder
+    state and keep the interaction ready for the file.
+
+Suggested accessible label: `Listen to my latest mix`.
+
+#### C. Toggle the floor lamp / scene lighting mode
+
+-   Clicking/tapping the floor lamp toggles between **Light Mode** and
+    **Night Mode**.
+-   In Light Mode, use the normal bright scene background and ambient
+    lighting; the lamp is off.
+-   In Night Mode, dim the scene environment and background, turn on the
+    lamp, and create a warm pool of light around the desk and Coco.
+-   The transition should be smooth and visually clear, but brief.
+-   The lamp should visibly change state (emissive shade or bulb, plus
+    appropriate scene lighting).
+-   Keep this as a simple two-state toggle; do not add a time-of-day
+    system, automatic scheduling or complex lighting controls.
+-   Default to Light Mode on initial page load.
+
+Suggested accessible label: `Toggle light and night mode`.
+
+### Interaction and accessibility rules
+
+-   Interactions must be optional.
+-   Provide visible hover/focus affordances.
+-   Use accessible HTML buttons as the actual controls; do not rely
+    solely on clicking a 3D mesh.
+-   Add keyboard support and meaningful accessible labels.
+-   On touch devices, use tap interactions and avoid hover-only
+    information.
+-   Respect `prefers-reduced-motion`.
+-   Provide a static image or simplified scene fallback if WebGL is
+    unavailable or performance is poor.
+
+------------------------------------------------------------------------
+
+## 5. Website information architecture
+
+Keep the rest of the site conventional and easy to scan.
+
+### Navigation
+
+-   Angelina Deol wordmark/name.
+-   Work
+-   About
+-   Résumé (opens/downloads PDF)
+-   Optional Contact link if it fits without crowding.
+
+Keep navigation simple and consistent.
+
+### Hero
+
+-   Short greeting: `Hey, I'm Angelina!`
+-   One-line positioning statement emphasizing software engineering and
+    creative building.
+-   Short supporting sentence.
+-   Links to GitHub, LinkedIn and email.
+-   3D workstation as the visual centerpiece, ideally alongside or
+    immediately below the introduction.
+-   Small prompt such as `Explore my little workspace` is acceptable,
+    but do not make interaction necessary.
+
+Suggested copy:
+
+**Headline:** `Hey, I'm Angelina!`
+
+**Supporting line:**
+`I'm a software engineer and creative developer who enjoys building useful things and exploring what's possible with technology.`
+
+A short UIUC reference may be included if useful, but avoid making the
+hero too text-heavy.
+
+### Selected work
+
+Use clean project cards with: - Project name. - One-sentence problem /
+purpose. - Role and timeframe where relevant. - Technology tags. -
+Project image or screenshot. - Links to case study, live demo and GitHub
+where available.
+
+Prioritize projects with meaningful engineering substance. Do not imply
+that every project is production-ready or deployed if it is not.
+
+Potential projects to consider: - **SoundCheck** --- hearing-aid
+diagnostics / accessibility-focused project. Use only claims and
+features that are actually implemented; clearly distinguish planned
+features from working functionality. - **Aurivo** --- voice deepfake
+detection. - **InterviewOS** --- personalized interview simulator. -
+**Distributed Systems Learning Game / Cat Café** --- game-based
+explanation of distributed systems. - Other projects can be added or
+removed based on quality and current readiness.
+
+Do not invent links, metrics, users, performance improvements or project
+status. Use placeholders where information is missing.
+
+### Experience
+
+Keep this section concise and reverse chronological. Use the latest
+résumé as the source of truth. Do not invent employer details, dates or
+titles.
+
+Known experience that may be included if confirmed against the current
+résumé: - Mamsys --- AI Engineer Intern, 2026. - Mamsys --- R&D Software
+Engineering Intern, 2025. - Techjockey --- Software Engineering Intern,
+2024. - Cyran AI --- AI Research Intern, 2026, if relevant and included
+in the latest résumé.
+
+### About
+
+Short, human paragraph. Mention interests such as music, DJing,
+dance, game design and visual creativity without turning the section
+into a long biography.
+
+### Contact
+
+Clear links to: - Email - LinkedIn - GitHub - Résumé
+
+------------------------------------------------------------------------
+
+## 6. Technical direction
+
+### Preferred stack
+
+-   React
+-   TypeScript
+-   Vite
+-   React Three Fiber
+-   Drei
+-   Three.js
+-   Motion or Framer Motion for simple UI transitions
+-   GSAP only if a specific camera transition genuinely needs it
+
+Avoid adding libraries without a clear requirement.
+
+### 3D asset handling
+
+-   Prefer `.glb` for web-ready assets.
+-   Use Blender `.blend` files only as editable source assets, not as
+    runtime assets.
+-   Keep assets in `public/models/`.
+-   Optimize meshes and textures before shipping.
+-   Use separate meshes for DJ jog wheels, controller buttons and lamp
+    components so their interactions can be implemented independently.
+-   Keep Coco's model and animations lightweight.
+-   Check model licenses and attribution requirements before use.
+
+Suggested asset structure:
+
+``` text
+public/
+  models/
+    desk.glb
+    chair.glb
+    monitor.glb
+    keyboard.glb
+    mouse.glb
+    dj-controller.glb
+    coco.glb
+    lamp.glb
+  audio/
+    dj-andie-mix.mp3
+  images/
+    projects/
+```
+
+Names are illustrative. Reuse combined models where sensible; do not
+split every object into a separate file unnecessarily.
+
+### Performance
+
+-   The conventional website must render before the 3D scene finishes
+    loading.
+-   Lazy-load the 3D scene.
+-   Use a lightweight poster/fallback image while loading.
+-   Compress GLB files and textures.
+-   Avoid large, unnecessary textures.
+-   Pause or reduce rendering when the scene is off-screen or the tab is
+    hidden where practical.
+-   Avoid expensive post-processing.
+-   Test on mobile and a mid-range laptop.
+-   Ensure the site remains useful if WebGL fails.
+
+------------------------------------------------------------------------
+
+## 7. Responsive behavior
+
+### Desktop
+
+-   Show the full workstation composition.
+-   Keep hero copy and scene balanced.
+-   Allow the 3D scene to be explored without taking over the page.
+
+### Tablet
+
+-   Reduce scene scale and simplify camera framing.
+-   Keep hero copy readable.
+-   Preserve project cards and navigation.
+
+### Mobile
+
+-   Stack hero copy and 3D scene.
+-   Use a simplified camera framing or static fallback.
+-   Provide large, accessible tap targets for the three interactions.
+-   Do not require drag gestures.
+-   Audio player must remain usable without the 3D scene.
+
+------------------------------------------------------------------------
+
+## 8. Content and accuracy constraints
+
+-   Use Angelina's latest résumé and supplied project information as the
+    source of truth.
+-   Do not invent project links, employers, dates, achievements or
+    metrics.
+-   Do not mention BioID.
+-   Do not mention Boston Bioprocess.
+-   Avoid exaggerated claims such as "expert", "industry-leading" or
+    "revolutionary".
+-   Do not describe planned SoundCheck features as already implemented.
+-   Use concise, natural copy rather than generic AI-generated portfolio
+    language.
+-   Make the engineering work easy to evaluate: explain the problem,
+    Angelina's contribution, technical decisions and outcomes.
+
+------------------------------------------------------------------------
+
+## 9. Out of scope for the first release
+
+-   Full 3D room or navigable environment.
+-   Avatar or character customization.
+-   Achievements, collectibles or hidden quests.
+-   Complex physics.
+-   Multiplayer or backend accounts.
+-   Music library/catalog functionality.
+-   Full DJ mixing software.
+-   Piano interaction or MIDI recording.
+-   Elaborate day/night world states.
+-   Complex scroll-driven 3D transitions.
+-   Any interaction that delays access to projects or résumé.
+
+------------------------------------------------------------------------
+
+## 10. Definition of done
+
+The portfolio is ready for initial deployment when:
+
+-   [ ] Hero clearly identifies Angelina as a software engineer /
+    creative developer.
+-   [ ] Main navigation works.
+-   [ ] Selected projects are readable and links are accurate.
+-   [ ] Experience and résumé are accessible.
+-   [ ] The workstation scene loads without blocking the page.
+-   [ ] No microphone is present.
+-   [ ] DJ controller is compact and does not dominate the workstation.
+-   [ ] No piano or piano keyboard is present in the workstation scene.
+-   [ ] Coco is visibly a sleeping black pug.
+-   [ ] Coco interaction works or has a graceful static fallback.
+-   [ ] Floor lamp toggles cleanly between Light Mode and Night Mode.
+-   [ ] Night Mode visibly dims the scene and creates a warm pool of lamp light.
+-   [ ] DJ mix player works with the supplied mix or displays a clear
+    placeholder.
+-   [ ] No audio autoplays.
+-   [ ] Mobile layout is usable.
+-   [ ] Keyboard navigation and reduced-motion preferences are
+    respected.
+-   [ ] No major console errors or broken assets.
+-   [ ] The site remains usable when WebGL is unavailable.
+-   [ ] The overall visual result is cohesive, minimal and
+    recruiter-friendly.
