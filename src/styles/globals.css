@@ -958,9 +958,20 @@ input[type='range'] {
     animation: nudge 1.8s ease-in-out infinite;
   }
 
-  /* The track draws itself from left to right each time the section opens */
-  .track-wave i {
-    animation: draw-bar 0.5s calc(var(--index) * 7ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  /* Runs again each time the section opens */
+  .role-card {
+    opacity: 0;
+    transition: translate 0.3s, box-shadow 0.3s;
+  }
+
+  .role-card.is-entered {
+    opacity: 1;
+    animation: pop-up 0.9s calc(0.15s + var(--index) * 0.14s) backwards;
+  }
+
+  .role-card:hover {
+    translate: 0 -4px;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 6%), 0 20px 44px rgb(0 0 0 / 14%);
   }
 
   .section-thumb {
@@ -1020,9 +1031,21 @@ input[type='range'] {
   }
 }
 
-@keyframes draw-bar {
-  from {
-    transform: scaleY(0);
+/* Rises, floats a little too high, then settles */
+@keyframes pop-up {
+  0% {
+    opacity: 0;
+    transform: translateY(4.5rem) scale(0.94);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-0.625rem) scale(1.01);
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    transform: translateY(0.1875rem);
+    animation-timing-function: ease-in-out;
   }
 }
 
@@ -1050,86 +1073,40 @@ input[type='range'] {
   }
 }
 
-/* Experience: three internships as lit sections of one audio track */
-.track {
+/* Experience: floating cards that pop up one after another */
+.role-list {
   display: grid;
-  gap: 2.5rem;
+  gap: 1.125rem;
 }
 
-.track-date {
-  font-weight: 600;
+.role-card .meta {
+  white-space: nowrap;
 }
 
-.track-wave {
-  display: flex;
-  align-items: center;
-  height: 4rem;
-  margin-block: 0.5rem 1.25rem;
+.role-card {
+  padding: 1.125rem 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
 }
 
-.track-wave i {
-  flex: 1;
-  height: var(--height);
-  margin-right: clamp(1px, 0.25vw, 3px);
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--color-text) 16%, transparent);
-}
-
-.track-wave i:nth-child(-n + 12) {
-  background: var(--color-accent);
-}
-
-.track-title {
+.role-title {
+  margin-bottom: 0.5rem;
   color: var(--color-text-secondary);
 }
 
-.track-lead {
-  margin-top: 1rem;
-  font-size: 1.125rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.track-lead strong {
-  display: block;
-  font-size: 3.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-.track-more {
-  margin-top: 0.75rem;
-  color: var(--color-text-secondary);
-  font-size: 0.9375rem;
+.highlights {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.125rem;
+  font-size: 0.9rem;
   line-height: 1.5;
+  list-style: disc;
 }
 
-.track .tags {
-  margin-top: 1rem;
-}
-
-@media (min-width: 48rem) {
-  .track {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-  }
-
-  /* The track runs on without a break; only the text keeps its distance */
-  .track-copy {
-    padding-right: clamp(1.25rem, 3vw, 2.5rem);
-  }
-
-  .track-role:last-child .track-wave {
-    mask-image: linear-gradient(to right, #000 25%, transparent);
-  }
-}
-
-@media (max-height: 44rem) {
-  .track-wave {
-    height: 3.25rem;
-    margin-bottom: 0.875rem;
-  }
+.highlights ::marker {
+  color: var(--color-wood);
 }
 
 /* About and contact */
@@ -1464,6 +1441,11 @@ input[type='range'] {
 @media (min-width: 48rem) {
   .split {
     grid-template-columns: 12rem 1fr;
+  }
+
+  .role-card.split {
+    grid-template-columns: 9.25rem 1fr;
+    column-gap: 0.875rem;
   }
 
   .interview-body {

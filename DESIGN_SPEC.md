@@ -325,10 +325,9 @@ status. Use placeholders where information is missing.
 
 ### Experience
 
-One audio track runs across the section, drawn to scale, with the three
-summer internships lit as sections of it, newest first. Each role shows
-one large result, two short lines and its main technologies. No bullet
-lists. On phones the roles stack, each with its own stretch of track.
+Each role is a floating card: dates on the left, then company, title and
+short bullet points. The cards pop up one after another when the section
+opens, float slightly and settle.
 
 Keep this section concise and reverse chronological. Use the latest
 résumé as the source of truth. Do not invent employer details, dates or
