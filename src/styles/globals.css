@@ -1094,7 +1094,7 @@ input[type='range'] {
 }
 
 /* About Me, with its contact cards */
-/* Sized so that the whole section, links included, fits one screen */
+/* Sized so that the whole section, links included, fits one screen (phones scroll) */
 .about {
   position: relative;
   display: grid;
@@ -1144,7 +1144,7 @@ input[type='range'] {
   line-height: 1.4;
 }
 
-/* Small screens: a small photo beside the name */
+/* Tablets: a small photo beside the name */
 .about-portrait {
   position: absolute;
   top: 0;
@@ -1326,15 +1326,28 @@ input[type='range'] {
   }
 }
 
-/* Phones: the four links sit in one row, icon above name */
+/* Phones: name, photo, then the text. The four links sit in one row, icon above name */
 @media (max-width: 40rem) {
-  .about h2 {
-    line-height: 3.25rem;
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* Lets the photo sit between the name and the text */
+  .about-copy {
+    display: contents;
+  }
+
+  .about-copy > :first-child {
+    order: -2;
   }
 
   .about-portrait {
-    width: 3.25rem;
-    height: 3.25rem;
+    position: static;
+    order: -1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
   }
 
   .contact-cards {
@@ -1361,20 +1374,6 @@ input[type='range'] {
 
 /* Phones with the browser's own bars showing */
 @media (max-width: 40rem) and (max-height: 46rem) {
-  .about-copy {
-    gap: 0.625rem;
-  }
-
-  .about h2 {
-    line-height: 2.5rem;
-  }
-
-  .about-portrait {
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.625rem;
-  }
-
   .about-copy > :last-child .about-label {
     display: none;
   }
