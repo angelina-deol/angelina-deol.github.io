@@ -9,6 +9,9 @@ export const models = {
   lampOn: '/models/lamp-on.glb',
 }
 
+/** How the rug looks in Light Mode where the sun reaches it. */
+export const rugColor = '#b8735c'
+
 /** `frame` is the world-space area that must always stay in view. */
 export const views = {
   room: {

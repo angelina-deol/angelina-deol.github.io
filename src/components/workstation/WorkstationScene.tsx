@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import * as THREE from 'three'
 import { MonitorScreen } from './MonitorScreen'
 import { playClick } from '../../sounds'
-import { models, placement, views } from './sceneConfig'
+import { models, placement, rugColor, views } from './sceneConfig'
 import type { ViewName } from './sceneConfig'
 
 export type WorkstationSceneProps = {
@@ -351,8 +351,41 @@ function Lamp({ dark }: { dark: boolean }) {
   )
 }
 
+/**
+ * The desk model is a single mesh with one texture, so the rug is picked out in the shader:
+ * the strongly red surface at floor level. Its pile keeps the light and dark of the texture.
+ */
+function tintRug(scene: THREE.Object3D) {
+  scene.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return
+    const material = object.material as THREE.MeshStandardMaterial
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.rugColor = { value: new THREE.Color(rugColor) }
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying float vFloorHeight;')
+        .replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\nvFloorHeight = (modelMatrix * vec4(transformed, 1.0)).y;',
+        )
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform vec3 rugColor;\nvarying float vFloorHeight;')
+        .replace(
+          '#include <map_fragment>',
+          `#include <map_fragment>
+          float redness = 1.0 - smoothstep(0.08, 0.2, diffuseColor.g / max(diffuseColor.r, 0.001));
+          float isRug = redness * smoothstep(0.05, 0.15, diffuseColor.r) * step(vFloorHeight, 0.025);
+          // Average red of the original texture (0.76), adjusted per channel for the scene's
+          // lighting so that the sunlit rug appears on screen as rugColor
+          diffuseColor.rgb = mix(diffuseColor.rgb, rugColor * diffuseColor.r / vec3(0.99, 0.91, 0.8), isRug);`,
+        )
+    }
+    material.needsUpdate = true
+  })
+}
+
 function Desk({ children, onReady }: { children: ReactNode; onReady: () => void }) {
   const scene = useModel(models.workstation)
+  useLayoutEffect(() => tintRug(scene), [scene])
   useEffect(onReady, [onReady])
   return (
     <>
