@@ -235,7 +235,8 @@ Suggested accessible label: `Listen to my latest mix`.
     appropriate scene lighting).
 -   Keep this as a simple two-state toggle; do not add a time-of-day
     system, automatic scheduling or complex lighting controls.
--   Default to Light Mode on initial page load.
+-   Start in the visitor's system theme (lamp on for dark) and follow it
+    until they use the lamp.
 
 Suggested accessible label: `Toggle light and night mode`.
 
@@ -263,9 +264,8 @@ about share one tabbed area. Keep it easy to scan.
 ### Navigation
 
 -   Angelina Deol wordmark/name.
--   Work
--   Experience
--   About
+-   My Work (opens Projects; Experience is a tab beside it)
+-   About Me
 -   Résumé (opens/downloads PDF)
 -   Optional Contact link if it fits without crowding.
 

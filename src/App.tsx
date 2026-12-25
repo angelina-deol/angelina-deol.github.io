@@ -10,6 +10,7 @@ import { Sections } from './components/Sections'
 import { Workstation } from './components/workstation/Workstation'
 import { isSectionId } from './data/sections'
 import type { SectionId } from './data/sections'
+import { useSystemDark } from './hooks/useSystemDark'
 import { listenForClicks } from './sounds'
 
 function sectionFromUrl() {
@@ -22,9 +23,12 @@ function scrollToSections() {
 }
 
 function App() {
-  const [dark, setDark] = useState(false)
+  // Follows the visitor's system theme until they use the lamp
+  const systemDark = useSystemDark()
+  const [chosenDark, setChosenDark] = useState<boolean | null>(null)
+  const dark = chosenDark ?? systemDark
   const [section, setSection] = useState<SectionId>(() => sectionFromUrl() ?? 'projects')
-  const toggleTheme = useCallback(() => setDark((current) => !current), [])
+  const toggleTheme = useCallback(() => setChosenDark(!dark), [dark])
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'

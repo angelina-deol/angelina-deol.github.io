@@ -118,7 +118,8 @@ The workstation has exactly three interactive features:
 
 -   Clicking/tapping the floor lamp toggles between Light Mode and Night
     Mode.
--   Light Mode is the default on initial page load.
+-   The site and lamp start in the visitor's system theme and follow it
+    until they use the lamp.
 -   Light Mode: bright scene background, normal ambient lighting and
     visibly unlit floor lamp.
 -   Night Mode: the whole website switches to its dark theme, the lit

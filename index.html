@@ -9,6 +9,10 @@
       name="description"
       content="Angelina Deol is a software engineer and creative developer studying Computer Science at UIUC."
     />
+    <!-- Set the theme before the first paint so dark-mode visitors don't see a light flash -->
+    <script>
+      document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    </script>
     <title>Angelina Deol | Software Engineer</title>
   </head>
   <body>

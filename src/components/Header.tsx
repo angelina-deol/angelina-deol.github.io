@@ -1,6 +1,11 @@
-import { sections } from '../data/sections'
 import type { SectionId } from '../data/sections'
 import { site } from '../data/site'
+
+// Experience is one tab away once visitors reach the work section
+const links: { id: SectionId; label: string }[] = [
+  { id: 'projects', label: 'My Work' },
+  { id: 'about', label: 'About Me' },
+]
 
 export function Header({ onNavigate }: { onNavigate: (id: SectionId) => void }) {
   return (
@@ -11,7 +16,7 @@ export function Header({ onNavigate }: { onNavigate: (id: SectionId) => void }) 
         </a>
         <nav aria-label="Main">
           <ul className="link-list">
-            {sections.map(({ id, label }) => (
+            {links.map(({ id, label }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
