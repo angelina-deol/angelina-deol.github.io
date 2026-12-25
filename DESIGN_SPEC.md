@@ -263,8 +263,7 @@ about share one tabbed area. Keep it easy to scan.
 
 ### Navigation
 
--   Angelina Deol wordmark/name, with a short status beside it
-    ("Looking for new-grad roles").
+-   Angelina Deol wordmark/name.
 -   My Work (opens Projects; Experience is a tab beside it)
 -   About Me
 -   Résumé (opens/downloads PDF)
@@ -276,7 +275,8 @@ Keep navigation simple and consistent.
 
 -   Short greeting: `Hey, I'm Angelina!`
 -   One-line lead: `I build fun things that make a real-world difference.`
--   No supporting text or links for now; they live in About Me.
+-   Under the lead, a quiet status line after a short accent rule:
+    `Looking for new-grad roles`. No other supporting text or links.
 -   Desktop: the large heading runs from the left to the centre with the
     lead left-aligned below it. The 3D workstation sits under the
     heading, from the centre to the right.

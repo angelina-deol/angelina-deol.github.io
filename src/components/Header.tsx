@@ -11,12 +11,9 @@ export function Header({ onNavigate }: { onNavigate: (id: SectionId) => void }) 
   return (
     <header className="header">
       <div className="header-inner container">
-        <div className="header-name">
-          <a className="wordmark" href="#top">
-            {site.name}
-          </a>
-          <p className="header-status">{site.status}</p>
-        </div>
+        <a className="wordmark" href="#top">
+          {site.name}
+        </a>
         <nav aria-label="Main">
           <ul className="link-list">
             {links.map(({ id, label }) => (
