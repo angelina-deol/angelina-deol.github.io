@@ -81,7 +81,7 @@ and experience establish engineering credibility.
 **Sierra McRay --- https://www.sierramcray.site/**
 
 Use it as the reference for scrolling feel, large self-playing project
-previews, skill categories, and depth without clutter. The page scrolls
+previews, and depth without clutter. The page scrolls
 normally: no pinned sections, scroll hijacking or camera transitions.
 
 **Important:** Do not reproduce her composition, illustrations, widget
@@ -196,7 +196,10 @@ Suggested accessible label: `Pet Coco`.
 
 #### B. Listen to the latest DJ mix
 
--   Clicking/tapping the DJ controller opens a compact audio player.
+-   Clicking/tapping the DJ controller starts the track, moves the
+    camera in to the decks and floats a compact audio player above them.
+-   "Stand up" zooms back out and docks the player to the bottom right,
+    where it keeps playing. It also docks if the visitor scrolls away.
 -   The player uses an audio file supplied by Angelina (placeholder
     path: `/audio/dj-andie-mix.mp3`).
 -   Include play/pause, progress, elapsed/total time if available, and
@@ -204,7 +207,7 @@ Suggested accessible label: `Pet Coco`.
 -   DJ jog wheels may rotate while audio is playing.
 -   LEDs or a small visualizer may respond to the audio, but this is
     optional.
--   Do not autoplay.
+-   Audio starts only from that click, never on page load.
 -   If the final mix file is not yet supplied, show a clear placeholder
     state and keep the interaction ready for the file.
 
@@ -281,12 +284,11 @@ Suggested copy:
 A short UIUC reference may be included if useful, but avoid making the
 hero too text-heavy.
 
-### Skill exploration
+### Hero scroll prompt and section links
 
-A small control above the projects (All, Software engineering, AI &
-technology) emphasizes matching highlights, technologies and experience
-and softens the rest. It never hides content. Add Game Design and Music
-& Creative Technology only once there are projects to show for them.
+A quiet "scroll for all my work" prompt closes the hero. The work opens
+with one centred pill of three links: Projects, Experience, About Me.
+There is no "Selected work" heading and no skill filter.
 
 ### Project showcase
 

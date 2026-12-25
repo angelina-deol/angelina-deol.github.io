@@ -9,16 +9,24 @@ export const models = {
   lampOn: '/models/lamp-on.glb',
 }
 
-export const camera = {
-  direction: [-1, 0.85, 1] as Vector3Tuple,
-  target: [0.088, 0.27, 0.118] as Vector3Tuple,
-  /** World-space area that must always stay in frame. */
-  frame: { width: 1.46, height: 1.0 },
+/** `frame` is the world-space area that must always stay in view. */
+export const views = {
+  room: {
+    direction: [-1, 0.85, 1] as Vector3Tuple,
+    target: [0.088, 0.27, 0.118] as Vector3Tuple,
+    frame: { width: 1.46, height: 1.0 },
+  },
+  /** Seated at the decks, looking down from the chair side. */
+  decks: {
+    direction: [-1, 1.15, 0.12] as Vector3Tuple,
+    target: [0.2, 0.42, -0.33] as Vector3Tuple,
+    frame: { width: 0.36, height: 0.32 },
+  },
 }
 
 export const placement = {
   djController: { position: [0.2, 0.3477, -0.33] as Vector3Tuple, scale: 0.185, rotationY: -Math.PI / 2 },
-  coco: { position: [-0.27, 0.008, 0.165] as Vector3Tuple, scale: 0.2, rotationY: -Math.PI / 4 },
+  coco: { position: [-0.07, 0.008, 0.175] as Vector3Tuple, scale: 0.2, rotationY: -Math.PI / 4 },
   lamp: { position: [0.3, 0, 0.64] as Vector3Tuple, scale: 0.8 },
 }
 

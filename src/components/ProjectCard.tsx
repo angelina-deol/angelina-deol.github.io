@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import type { ComponentType } from 'react'
 import type { Project } from '../data/projects'
-import type { Focus } from '../data/skills'
 import { useInView } from '../hooks/useInView'
 import { useReducedMotion } from '../hooks/useReducedMotion'
-import { Highlights } from './Highlights'
 import { AurivoDemo } from './widgets/AurivoDemo'
 import { InterviewDemo } from './widgets/InterviewDemo'
 
@@ -13,7 +11,7 @@ const demos: Record<string, ComponentType<{ playing: boolean; onTakeOver: () => 
   interviewos: InterviewDemo,
 }
 
-export function ProjectCard({ project, focus }: { project: Project; focus: Focus }) {
+export function ProjectCard({ project }: { project: Project }) {
   const { id, name, summary, timeframe, highlights, tags, screenshot, github, live, placeholder } = project
   const Demo = demos[id]
   const reducedMotion = useReducedMotion()
@@ -65,13 +63,17 @@ export function ProjectCard({ project, focus }: { project: Project; focus: Focus
         </div>
         <p className="project-summary">{summary}</p>
         {placeholder && <p className="meta">In progress. Full write-up coming soon.</p>}
-        {highlights.length > 0 && <Highlights items={highlights} focus={focus} />}
+        {highlights.length > 0 && (
+          <ul className="highlights">
+            {highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
         {tags.length > 0 && (
           <ul className="tags" aria-label="Technologies">
             {tags.map((tag) => (
-              <li key={tag.name} data-match={focus === 'all' ? undefined : tag.skills.includes(focus)}>
-                {tag.name}
-              </li>
+              <li key={tag}>{tag}</li>
             ))}
           </ul>
         )}

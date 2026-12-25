@@ -23,6 +23,9 @@ export function Hero({ children }: { children: ReactNode }) {
         </div>
       </div>
       {children}
+      <a className="scroll-prompt" href="#projects">
+        scroll for all my work <span aria-hidden="true">↓</span>
+      </a>
     </section>
   )
 }

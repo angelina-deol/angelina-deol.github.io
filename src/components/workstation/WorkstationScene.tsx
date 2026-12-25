@@ -4,11 +4,13 @@ import { Fragment, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import type { ReactNode } from 'react'
 import * as THREE from 'three'
 import { MonitorScreen } from './MonitorScreen'
-import { camera as view, models, placement } from './sceneConfig'
+import { models, placement, views } from './sceneConfig'
 
 export type WorkstationSceneProps = {
   dark: boolean
   playing: boolean
+  /** Zooms in on the DJ controller. */
+  atDecks: boolean
   /** Increments every time Coco is petted. */
   pets: number
   reducedMotion: boolean
@@ -36,22 +38,51 @@ function useModel(url: string) {
   return scene
 }
 
-function CameraRig() {
+const ZOOM_SECONDS = 1.2
+
+const directions = {
+  room: new THREE.Vector3(...views.room.direction).normalize(),
+  decks: new THREE.Vector3(...views.decks.direction).normalize(),
+}
+
+/** Frames the scene: `progress` runs from the whole room (0) to the decks (1). */
+function frameView(camera: THREE.Camera, width: number, height: number, progress: number) {
+  if (!(camera instanceof THREE.OrthographicCamera)) return
+  const { room, decks } = views
+  const eased = THREE.MathUtils.smootherstep(progress, 0, 1)
+  const target = new THREE.Vector3(...room.target).lerp(new THREE.Vector3(...decks.target), eased)
+  // Short stages (phones) need more room above the decks for the floating player
+  if (height < 340) target.y += 0.035 * eased
+  const direction = directions.room.clone().lerp(directions.decks, eased).normalize()
+  const zoomFor = ({ frame }: { frame: { width: number; height: number } }) =>
+    Math.min(width / frame.width, height / frame.height)
+  camera.position.copy(target).addScaledVector(direction, 6)
+  camera.lookAt(target)
+  camera.zoom = zoomFor(room) * (zoomFor(decks) / zoomFor(room)) ** eased
+  camera.updateProjectionMatrix()
+}
+
+function CameraRig({ atDecks, reducedMotion }: { atDecks: boolean; reducedMotion: boolean }) {
+  const progress = useRef(0)
   const camera = useThree((state) => state.camera)
   const size = useThree((state) => state.size)
   const invalidate = useThree((state) => state.invalidate)
+  const goal = atDecks ? 1 : 0
 
   useLayoutEffect(() => {
-    const target = new THREE.Vector3(...view.target)
-    const offset = new THREE.Vector3(...view.direction).normalize().multiplyScalar(6)
-    camera.position.copy(target).add(offset)
-    camera.lookAt(target)
-    // Three.js cameras are configured in place
-    // oxlint-disable-next-line react/immutability
-    camera.zoom = Math.min(size.width / view.frame.width, size.height / view.frame.height)
-    camera.updateProjectionMatrix()
+    frameView(camera, size.width, size.height, progress.current)
     invalidate()
   }, [camera, size, invalidate])
+
+  useEffect(() => invalidate(), [goal, invalidate])
+
+  useFrame((_, delta) => {
+    if (progress.current === goal) return
+    const step = reducedMotion ? 1 : Math.min(delta, 0.05) / ZOOM_SECONDS
+    progress.current += THREE.MathUtils.clamp(goal - progress.current, -step, step)
+    frameView(camera, size.width, size.height, progress.current)
+    invalidate()
+  })
 
   return null
 }
@@ -306,8 +337,10 @@ function Desk({ children, onReady }: { children: ReactNode; onReady: () => void 
   )
 }
 
+const [cocoX, , cocoZ] = placement.coco.position
+
 export default function WorkstationScene(props: WorkstationSceneProps) {
-  const { dark, playing, pets, reducedMotion, active, onPet, onOpenMix, onToggleTheme, onReady } = props
+  const { dark, playing, atDecks, pets, reducedMotion, active, onPet, onOpenMix, onToggleTheme, onReady } = props
 
   return (
     <Canvas
@@ -319,7 +352,7 @@ export default function WorkstationScene(props: WorkstationSceneProps) {
       gl={{ alpha: true, antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 0.95 }}
       aria-hidden="true"
     >
-      <CameraRig />
+      <CameraRig atDecks={atDecks} reducedMotion={reducedMotion} />
       <Lighting dark={dark} reducedMotion={reducedMotion} />
       <mesh rotation-x={-Math.PI / 2} position-y={-0.001} receiveShadow>
         <planeGeometry args={[12, 12]} />
@@ -333,9 +366,13 @@ export default function WorkstationScene(props: WorkstationSceneProps) {
           <Lamp dark={dark} />
         </Desk>
       </Suspense>
-      <Hotspot label="Pet Coco" position={[-0.27, 0.1, 0.165]} size={[0.16, 0.2, 0.18]} labelHeight={0.27} onSelect={onPet} />
-      <Hotspot label="Play my latest mix" position={[0.2, 0.36, -0.33]} size={[0.18, 0.05, 0.32]} labelHeight={0.46} onSelect={onOpenMix} />
-      <Hotspot label={dark ? 'Lights on' : 'Lights off'} position={[0.3, 0.4, 0.64]} size={[0.22, 0.8, 0.22]} labelHeight={0.88} onSelect={onToggleTheme} />
+      {!atDecks && (
+        <>
+          <Hotspot label="Pet Coco" position={[cocoX, 0.1, cocoZ]} size={[0.18, 0.2, 0.18]} labelHeight={0.27} onSelect={onPet} />
+          <Hotspot label="Play my latest mix" position={[0.2, 0.36, -0.33]} size={[0.18, 0.05, 0.32]} labelHeight={0.46} onSelect={onOpenMix} />
+          <Hotspot label={dark ? 'Lights on' : 'Lights off'} position={[0.3, 0.4, 0.64]} size={[0.22, 0.8, 0.22]} labelHeight={0.88} onSelect={onToggleTheme} />
+        </>
+      )}
     </Canvas>
   )
 }

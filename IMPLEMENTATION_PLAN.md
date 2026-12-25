@@ -105,9 +105,9 @@ proceeding.
 
 ------------------------------------------------------------------------
 
-## 1B. Project showcase and skill exploration
+## 1B. Project showcase
 
-See "Skill exploration" and "Project showcase" in `DESIGN_SPEC.md`.
+See "Hero scroll prompt and section links" and "Project showcase" in `DESIGN_SPEC.md`.
 Normal page scroll only. Build with CSS, `IntersectionObserver` and
 small React components; no animation library. Every demo must pause
 off-screen, offer a pause control and respect `prefers-reduced-motion`.
@@ -249,8 +249,9 @@ Suggested accessible label: `Pet Coco`.
 
 ### 4B. Listen to the latest DJ mix
 
-**Behavior** 1. Clicking/tapping the DJ controller opens a compact audio
-player. 2. The player uses `/audio/dj-andie-mix.mp3` once Angelina
+**Behavior** 1. Clicking/tapping the DJ controller starts the track and
+zooms in, with a floating audio player; "Stand up" zooms out and docks
+it bottom right. 2. The player uses `/audio/dj-andie-mix.mp3` once Angelina
 supplies the file. 3. Include play/pause, progress, elapsed/total time
 and volume. 4. DJ jog wheels rotate while audio is playing. 5. Optional
 LEDs or visualizer may respond to audio, but this is lower priority. 6.
@@ -258,7 +259,7 @@ Player can be closed without losing the rest of the page.
 
 **Implementation notes** - Use the native HTML Audio API unless a
 stronger requirement emerges. - Keep the mix file separate from the 3D
-model. - Do not autoplay. - If the audio file is absent, show a clear
+model. - Never play before that click. - If the audio file is absent, show a clear
 placeholder and do not produce a broken player. - Do not implement DJ
 mixing, cueing or track manipulation.
 

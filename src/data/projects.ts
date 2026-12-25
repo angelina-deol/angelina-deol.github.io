@@ -1,12 +1,10 @@
-import type { Highlight, Skill } from './skills'
-
 export type Project = {
   id: string
   name: string
   summary: string
   timeframe?: string
-  highlights: Highlight[]
-  tags: { name: string; skills: Skill[] }[]
+  highlights: string[]
+  tags: string[]
   screenshot?: { src: string; alt: string }
   github?: string
   live?: string
@@ -22,22 +20,16 @@ export const projects: Project[] = [
     summary: 'Voice deepfake detection that shows its reasoning, not just a verdict.',
     timeframe: 'Jul 2026 – Sep 2026',
     highlights: [
-      {
-        text: 'Overlays the model’s graph-attention weights on a spectrogram to show which audio regions influenced each prediction.',
-        skills: ['ai'],
-      },
-      {
-        text: 'Runs inference in isolated subprocesses with timeout recovery, backed by 50 automated integration tests.',
-        skills: ['software'],
-      },
+      'Overlays the model’s graph-attention weights on a spectrogram to show which audio regions influenced each prediction.',
+      'Runs inference in isolated subprocesses with timeout recovery, backed by 50 automated integration tests.',
     ],
     tags: [
-      { name: 'React', skills: ['software'] },
-      { name: 'TypeScript', skills: ['software'] },
-      { name: 'FastAPI', skills: ['software'] },
-      { name: 'PostgreSQL', skills: ['software'] },
-      { name: 'PyTorch', skills: ['ai'] },
-      { name: 'Docker', skills: ['software'] },
+      'React',
+      'TypeScript',
+      'FastAPI',
+      'PostgreSQL',
+      'PyTorch',
+      'Docker',
     ],
     screenshot: {
       src: '/images/projects/aurivo.jpg',
@@ -52,23 +44,17 @@ export const projects: Project[] = [
     summary: 'An AI interviewer that reads your repos and résumé, then asks about your own work.',
     timeframe: 'Aug 2025 – Sep 2025',
     highlights: [
-      {
-        text: 'Retrieves relevant code from a candidate’s repo to ground questions across technical, behavioral and project modes.',
-        skills: ['ai'],
-      },
-      {
-        text: 'Stores sessions and response history in SQLite so answers can be tracked and re-scored across attempts.',
-        skills: ['software'],
-      },
+      'Retrieves relevant code from a candidate’s repo to ground questions across technical, behavioral and project modes.',
+      'Stores sessions and response history in SQLite so answers can be tracked and re-scored across attempts.',
     ],
     tags: [
-      { name: 'Next.js', skills: ['software'] },
-      { name: 'TypeScript', skills: ['software'] },
-      { name: 'Node.js', skills: ['software'] },
-      { name: 'Express', skills: ['software'] },
-      { name: 'SQLite', skills: ['software'] },
-      { name: 'Groq API', skills: ['ai'] },
-      { name: 'GitHub API', skills: ['software'] },
+      'Next.js',
+      'TypeScript',
+      'Node.js',
+      'Express',
+      'SQLite',
+      'Groq API',
+      'GitHub API',
     ],
     screenshot: {
       src: '/images/projects/interviewos.jpg',

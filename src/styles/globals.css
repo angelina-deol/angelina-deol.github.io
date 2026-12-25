@@ -10,6 +10,7 @@
   --color-soft-blue: #c9dde0;
   --color-dark-object: #242426;
   --color-border: #dedad1;
+  --color-scene: var(--color-soft-blue);
   --color-link-line: var(--color-accent);
   --color-heart: #d8453b;
   --shadow: 0 1px 2px rgb(40 40 39 / 6%), 0 12px 32px rgb(40 40 39 / 9%);
@@ -31,6 +32,7 @@
   --color-wood: #c99a78;
   --color-accent: #e0967c;
   --color-border: #3b3c43;
+  --color-scene: #2a2d35;
   --color-heart: #ff7a6e;
   --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 32px rgb(0 0 0 / 35%);
   color-scheme: dark;
@@ -229,7 +231,7 @@ main:focus {
 
   .header nav {
     width: 100%;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 
   .header .link-list {
@@ -237,18 +239,12 @@ main:focus {
     justify-content: space-between;
     gap: 0;
   }
-
-  .skill-focus button {
-    padding-inline: 0.5rem;
-    font-size: 0.8125rem;
-  }
 }
 
 /* Buttons */
 .pill,
 .icon-button,
-.segmented,
-.skill-focus {
+.segmented {
   border: 1px solid var(--color-border);
   border-radius: 999px;
   background: var(--color-surface);
@@ -256,6 +252,7 @@ main:focus {
 }
 
 .pill {
+  white-space: nowrap;
   min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   font-size: 0.9375rem;
@@ -288,29 +285,26 @@ main:focus {
   stroke-linejoin: round;
 }
 
-.segmented,
-.skill-focus {
+.segmented {
   display: inline-flex;
   padding: 0.25rem;
 }
 
-.segmented button,
-.skill-focus button {
+.segmented button {
   min-height: 2.25rem;
   padding: 0.25rem 0.875rem;
   border-radius: 999px;
   font-size: 0.9375rem;
 }
 
-.segmented button[aria-pressed='true'],
-.skill-focus button[aria-pressed='true'] {
+.segmented button[aria-pressed='true'] {
   background: var(--color-text);
   color: var(--color-background);
 }
 
 /* Hero */
 .hero {
-  padding-block: clamp(1.25rem, 3vw, 2.25rem) var(--space-section);
+  padding-block: clamp(1.25rem, 3vw, 2.25rem) clamp(2.5rem, 6vw, 4rem);
 }
 
 .hero h1 {
@@ -342,7 +336,7 @@ main:focus {
 .workstation-stage {
   position: relative;
   width: 100%;
-  height: clamp(17rem, 66vw, max(26rem, 100svh - 23rem));
+  height: clamp(17rem, 66vw, max(26rem, 100svh - 25.5rem));
   max-height: 44rem;
 }
 
@@ -370,7 +364,7 @@ main:focus {
 
 .workstation-canvas {
   opacity: 0;
-  transition: opacity 0.4s;
+  transition: opacity 0.4s, background-color 0.8s;
 }
 
 .workstation-canvas.is-ready {
@@ -396,6 +390,32 @@ main:focus {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem;
+}
+
+.scroll-prompt {
+  display: block;
+  width: fit-content;
+  margin: 1rem auto 0;
+  padding: 0.5rem 1rem;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+
+.scroll-prompt:hover {
+  color: var(--color-text);
+}
+
+.scroll-prompt span {
+  display: inline-block;
+}
+
+.workstation-canvas {
+  border-radius: 1.5rem;
+}
+
+.is-at-decks .workstation-canvas {
+  overflow: hidden;
+  background: var(--color-scene);
 }
 
 .scene-label {
@@ -446,6 +466,32 @@ main:focus {
   box-shadow: var(--shadow);
 }
 
+/* Hovering over the decks while the camera is zoomed in */
+.mix-player.is-floating {
+  position: absolute;
+  top: 1rem;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  z-index: 6;
+  margin-inline: auto;
+}
+
+@media (max-width: 40rem) {
+  .mix-player.is-floating {
+    top: 0.5rem;
+    width: calc(100% - 1rem);
+    padding: 0.25rem 0.75rem 0.5rem;
+    font-size: 0.9375rem;
+  }
+}
+
+.mix-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
 .mix-header,
 .mix-controls {
   display: flex;
@@ -492,12 +538,33 @@ input[type='range'] {
   padding-block: 0 var(--space-section);
 }
 
-.work-header {
+.section-nav {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-s) var(--space-m);
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.375rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.section-nav a {
+  padding: 0.625rem clamp(0.75rem, 3vw, 1.5rem);
+  border-radius: 999px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.section-nav a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.section-nav a[aria-current] {
+  background: var(--color-text);
+  color: var(--color-background);
 }
 
 .project-list,
@@ -593,12 +660,6 @@ input[type='range'] {
   color: var(--color-wood);
 }
 
-.highlights li {
-  text-decoration: underline 2px transparent;
-  text-underline-offset: 0.25em;
-  transition: color 0.3s, text-decoration-color 0.3s;
-}
-
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -611,21 +672,6 @@ input[type='range'] {
   border-radius: 0.375rem;
   background: var(--color-surface);
   font-size: 0.875rem;
-  transition: color 0.3s, border-color 0.3s;
-}
-
-/* Skill focus: matches gain weight and a line, the rest soften but stay readable */
-[data-match='false'] {
-  color: var(--color-text-secondary);
-}
-
-.highlights [data-match='true'] {
-  text-decoration-color: var(--color-accent);
-}
-
-.tags [data-match='true'] {
-  border-color: var(--color-accent);
-  font-weight: 600;
 }
 
 /* Project demos */
@@ -840,6 +886,14 @@ input[type='range'] {
     transform: none;
   }
 
+  .scroll-prompt span {
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+
+  .mix-player.is-floating {
+    animation: hover-drift 4s 1s ease-in-out infinite;
+  }
+
   .stage-content {
     transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
@@ -854,6 +908,18 @@ input[type='range'] {
 
   .interview-question span {
     animation: word 0.35s ease-out backwards;
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes hover-drift {
+  50% {
+    transform: translateY(-6px);
   }
 }
 

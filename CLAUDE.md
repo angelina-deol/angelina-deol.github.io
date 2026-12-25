@@ -40,7 +40,7 @@ These documents are the source of truth for the project.
 **Sierra McRay --- https://www.sierramcray.site/**
 
 Use it as the reference for scrolling feel, large self-playing project
-previews, skill categories, and depth without clutter. The page scrolls
+previews, and depth without clutter. The page scrolls
 normally: no pinned sections, scroll hijacking or camera transitions.
 
 **Important:** Do not reproduce her composition, illustrations, widget
@@ -98,13 +98,16 @@ The workstation has exactly three interactive features:
 
 ### B. Listen to DJ Andie's Latest Mix
 
--   Clicking/tapping the DJ controller opens a compact audio player.
+-   Clicking/tapping the DJ controller starts the track, moves the
+    camera in to the decks and floats a compact audio player above them.
+-   "Stand up" zooms back out and docks the player to the bottom right,
+    where it keeps playing. It also docks if the visitor scrolls away.
 -   Audio file path: `/audio/dj-andie-mix.mp3`.
 -   Include play/pause, progress, elapsed/total time and volume.
 -   DJ jog wheels rotate while audio is playing.
 -   Optional LEDs or a visualizer may respond to audio, but this is
     lower priority.
--   Audio must never autoplay.
+-   Audio starts only from that click, never on page load.
 -   If the audio file is missing, show a clear placeholder rather than a
     broken player.
 

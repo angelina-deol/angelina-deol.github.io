@@ -9,9 +9,9 @@ export function Header() {
         </a>
         <nav aria-label="Main">
           <ul className="link-list">
-            <li><a href="#work">Work</a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#experience">Experience</a></li>
-            <li><a href="#about">About</a></li>
+            <li><a href="#about">About Me</a></li>
             <li>
               <a href={site.resume} target="_blank" rel="noreferrer">Résumé</a>
             </li>
