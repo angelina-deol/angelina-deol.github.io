@@ -1418,7 +1418,13 @@ input[type='range'] {
 
 .model-credit {
   align-self: center;
+  color: color-mix(in srgb, var(--color-text-secondary) 55%, var(--color-background));
   font-size: 6pt;
+}
+
+.model-credit a {
+  color: inherit;
+  text-decoration-color: currentcolor;
 }
 
 @media (min-width: 48rem) {
