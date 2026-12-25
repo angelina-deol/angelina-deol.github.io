@@ -230,7 +230,8 @@ next.
 ### 4A. Pet Coco
 
 **Behavior** 1. Coco sits beside the chair. 2. Clicking/tapping
-him zooms in, then triggers a small bounce and head tilt. 3. A heart appears briefly.
+him zooms in, then triggers a small bounce and head tilt. 3. A heart
+appears briefly and the pug sound plays. 4. The camera zooms back out.
 
 **Implementation notes** - Prefer existing model animations if
 available. - If the model has no rig, use a small transform animation

@@ -25,7 +25,7 @@ export const views = {
   /** Crouched in front of Coco. */
   coco: {
     direction: [-1, 0.5, 1.15] as Vector3Tuple,
-    target: [-0.07, 0.135, 0.175] as Vector3Tuple,
+    target: [-0.07, 0.115, 0.175] as Vector3Tuple,
     frame: { width: 0.34, height: 0.34 },
   },
 }

@@ -92,8 +92,8 @@ The workstation has exactly three interactive features:
 -   Coco is a black pug sitting beside the chair on the rug. His model
     has no rig, so he has no sleeping or waking animation.
 -   On click/tap the camera moves in close, then he does a small bounce
-    and head tilt and a heart appears. Visitors can pet him again or
-    "Stand up" to zoom back out.
+    and head tilt, a heart appears and the pug sound plays. The camera
+    then zooms back out by itself; there are no extra controls.
 -   Keep the interaction short and charming, not a complex pet
     simulation.
 
@@ -110,7 +110,7 @@ The workstation has exactly three interactive features:
     lower priority.
 -   Audio starts only from that click, never on page load.
 -   Every link, button and 3D object plays
-    `/audio/clicksoundeffect.mp3` when clicked (`src/clickSound.ts`).
+    `/audio/clicksoundeffect.mp3` when clicked (`src/sounds.ts`).
 -   If the audio file is missing, show a clear placeholder rather than a
     broken player.
 

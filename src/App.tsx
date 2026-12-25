@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import { listenForClicks } from './clickSound'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Experience } from './components/Experience'
@@ -11,8 +10,7 @@ import { Sections } from './components/Sections'
 import { Workstation } from './components/workstation/Workstation'
 import { isSectionId } from './data/sections'
 import type { SectionId } from './data/sections'
-
-const panels = { projects: <Projects />, experience: <Experience />, about: <About /> }
+import { listenForClicks } from './sounds'
 
 function sectionFromUrl() {
   const id = window.location.hash.slice(1)
@@ -56,6 +54,14 @@ function App() {
     scrollToSections()
   }
 
+  // About Me has its own contact cards, so the Contact section would only repeat them
+  const onAbout = section === 'about'
+  const panels = {
+    projects: <Projects />,
+    experience: <Experience />,
+    about: <About contactId={onAbout ? 'contact' : undefined} />,
+  }
+
   return (
     <div id="top">
       <a className="skip-link" href="#main">Skip to content</a>
@@ -65,7 +71,7 @@ function App() {
           <Workstation dark={dark} onToggleTheme={toggleTheme} />
         </Hero>
         <Sections active={section} onSelect={selectSection} panels={panels} />
-        <Contact />
+        {!onAbout && <Contact />}
       </main>
       <Footer />
     </div>

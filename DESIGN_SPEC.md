@@ -188,8 +188,8 @@ Only three interactions are required for the initial release:
 -   Coco sits beside the chair. His model has no rig, so there is no
     sleeping or waking animation.
 -   On click/tap the camera moves in close, then he does a small bounce
-    and head tilt and a heart appears. Visitors can pet him again or
-    "Stand up" to zoom back out.
+    and head tilt, a heart appears and the pug sound plays. The camera
+    then zooms back out by itself; there are no extra controls.
 -   Keep the interaction short and charming, not a complex pet
     simulation.
 
@@ -267,24 +267,12 @@ Keep navigation simple and consistent.
 ### Hero
 
 -   Short greeting: `Hey, I'm Angelina!`
--   One-line positioning statement emphasizing software engineering and
-    creative building.
--   Short supporting sentence.
--   Links to GitHub, LinkedIn and email.
--   3D workstation as the visual centerpiece, ideally alongside or
-    immediately below the introduction.
--   Small prompt such as `Explore my little workspace` is acceptable,
-    but do not make interaction necessary.
-
-Suggested copy:
-
-**Headline:** `Hey, I'm Angelina!`
-
-**Supporting line:**
-`I'm a software engineer and creative developer who enjoys building useful things and exploring what's possible with technology.`
-
-A short UIUC reference may be included if useful, but avoid making the
-hero too text-heavy.
+-   One-line lead: `I build fun things that make a real-world difference.`
+-   No supporting text or links for now; they live in About Me.
+-   Desktop: the large heading runs from the left to the centre with the
+    lead left-aligned below it. The 3D workstation sits under the
+    heading, from the centre to the right.
+-   Phones: heading, lead, then the workstation across the full width.
 
 ### Hero scroll prompt and section tabs
 
@@ -343,7 +331,13 @@ in the latest résumé.
 
 ### About
 
-Short, human paragraph. Mention interests such as music, DJing,
+Layout follows the structure of Sierra McRay's about section: name,
+text, aspiration, self-scrolling tech stack (with arrows and a pause
+button), résumé and contact cards, and a photo on the right. It uses
+Angelina's own content and styling. The Contact section is hidden while
+About Me is open, because the cards already cover it.
+
+Keep the text short and human. Mention interests such as music, DJing,
 dance, game design and visual creativity without turning the section
 into a long biography.
 

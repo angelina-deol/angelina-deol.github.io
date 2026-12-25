@@ -1,10 +1,13 @@
-import { Component, lazy, Suspense, useCallback, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useInView } from '../../hooks/useInView'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { playPug } from '../../sounds'
 import { MixPlayer } from '../MixPlayer'
-import { CocoBar } from './CocoBar'
 import type { ViewName } from './sceneConfig'
+
+/** Time for Coco's bounce and heart to finish before the camera leaves, in ms. */
+const AFFECTION_TIME = 1500
 
 const WorkstationScene = lazy(() => import('./WorkstationScene'))
 
@@ -48,29 +51,33 @@ export function Workstation({ dark, onToggleTheme }: WorkstationProps) {
   const [view, setView] = useState<ViewName>('room')
   const [playRequest, setPlayRequest] = useState(0)
   const mixButton = useRef<HTMLButtonElement>(null)
-  const cocoButton = useRef<HTMLButtonElement>(null)
+  const leaveTimer = useRef<number>(undefined)
 
-  const pet = useCallback(() => setPets((count) => count + 1), [])
+  const pet = useCallback(() => {
+    setPets((count) => count + 1)
+    playPug()
+  }, [])
   const markReady = useCallback(() => setReady(true), [])
   const markFailed = useCallback(() => setReady(false), [])
 
-  // From across the room, go to Coco first; he reacts once the camera arrives
+  // The camera goes to Coco, he reacts once it arrives, then it returns by itself
   const visitCoco = useCallback(() => {
-    if (view === 'coco' || !ready) pet()
-    else setView('coco')
+    if (view === 'coco') return
+    if (ready) setView('coco')
+    else pet()
   }, [view, ready, pet])
   const arrive = useCallback(
     (reached: ViewName) => {
-      if (reached === 'coco') pet()
+      if (reached !== 'coco') return
+      pet()
+      leaveTimer.current = window.setTimeout(() => setView('room'), AFFECTION_TIME)
     },
     [pet],
   )
-  const leaveCoco = () => {
-    setView('room')
-    cocoButton.current?.focus({ preventScroll: true })
-  }
+  useEffect(() => () => window.clearTimeout(leaveTimer.current), [])
 
   const sitAtDecks = useCallback(() => {
+    window.clearTimeout(leaveTimer.current)
     setMixOpen(true)
     setView('decks')
     setPlayRequest((count) => count + 1)
@@ -114,7 +121,6 @@ export function Workstation({ dark, onToggleTheme }: WorkstationProps) {
             </Suspense>
           </SceneBoundary>
         )}
-        {view === 'coco' && ready && <CocoBar onPet={pet} onStandUp={leaveCoco} />}
         {mixOpen && (
           <MixPlayer
             playRequest={playRequest}
@@ -127,7 +133,7 @@ export function Workstation({ dark, onToggleTheme }: WorkstationProps) {
         )}
       </div>
       <div className="workstation-controls" role="group" aria-label="Explore my workstation">
-        <button type="button" className="pill" ref={cocoButton} onClick={visitCoco}>
+        <button type="button" className="pill" onClick={visitCoco}>
           Pet Coco
         </button>
         <button type="button" className="pill" ref={mixButton} aria-expanded={mixOpen} onClick={sitAtDecks}>

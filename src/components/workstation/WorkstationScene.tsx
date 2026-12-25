@@ -4,7 +4,7 @@ import { Fragment, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import type { ReactNode } from 'react'
 import * as THREE from 'three'
 import { MonitorScreen } from './MonitorScreen'
-import { playClick } from '../../clickSound'
+import { playClick } from '../../sounds'
 import { models, placement, views } from './sceneConfig'
 import type { ViewName } from './sceneConfig'
 
@@ -196,7 +196,7 @@ function Hotspot({ label, position, size, labelHeight, onSelect }: HotspotProps)
         visible={false}
         onClick={(event) => {
           event.stopPropagation()
-          void playClick()
+          playClick()
           onSelect()
         }}
         onPointerOver={(event) => {
@@ -290,7 +290,7 @@ function Coco({ pets, reducedMotion }: { pets: number; reducedMotion: boolean })
       <group ref={group} position={position} rotation-y={rotationY}>
         <primitive object={scene} scale={scale} />
       </group>
-      {/* Beside his head in the close-up, clear of the controls above him */}
+      {/* Beside his head in the close-up */}
       {pets > 0 && (
         <Html key={pets} position={[position[0] + 0.05, 0.18, position[2] + 0.044]} center zIndexRange={[5, 0]}>
           <svg className="coco-heart" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
@@ -391,11 +391,9 @@ export default function WorkstationScene(props: WorkstationSceneProps) {
           <Lamp dark={dark} />
         </Desk>
       </Suspense>
-      {view !== 'decks' && (
-        <Hotspot label="Pet Coco" position={[cocoX, 0.1, cocoZ]} size={[0.18, 0.2, 0.18]} labelHeight={0.27} onSelect={onPet} />
-      )}
       {view === 'room' && (
         <>
+          <Hotspot label="Pet Coco" position={[cocoX, 0.1, cocoZ]} size={[0.18, 0.2, 0.18]} labelHeight={0.27} onSelect={onPet} />
           <Hotspot label="Play my latest mix" position={[0.2, 0.36, -0.33]} size={[0.18, 0.05, 0.32]} labelHeight={0.46} onSelect={onOpenMix} />
           <Hotspot label={dark ? 'Lights on' : 'Lights off'} position={[0.3, 0.4, 0.64]} size={[0.22, 0.8, 0.22]} labelHeight={0.88} onSelect={onToggleTheme} />
         </>
