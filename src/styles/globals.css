@@ -138,11 +138,6 @@ main:focus {
   margin-inline: auto;
 }
 
-.section {
-  padding-block: var(--space-section);
-  border-top: 1px solid var(--color-border);
-}
-
 .split {
   display: grid;
   gap: var(--space-s) var(--space-l);
@@ -1098,7 +1093,7 @@ input[type='range'] {
   color: var(--color-wood);
 }
 
-/* About and contact */
+/* About Me, with its contact cards */
 /* Sized so that the whole section, links included, fits one screen */
 .about {
   position: relative;
@@ -1409,11 +1404,6 @@ input[type='range'] {
     contain: size;
     border-radius: 1.5rem;
   }
-}
-
-.contact-email {
-  font-size: clamp(1.25rem, 3vw, 1.625rem);
-  overflow-wrap: anywhere;
 }
 
 .footer {

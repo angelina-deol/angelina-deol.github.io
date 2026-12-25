@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 import { About } from './components/About'
-import { Contact } from './components/Contact'
 import { Experience } from './components/Experience'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
@@ -58,12 +57,10 @@ function App() {
     scrollToSections()
   }
 
-  // About Me has its own contact cards, so the Contact section would only repeat them
-  const onAbout = section === 'about'
   const panels = {
     projects: <Projects />,
     experience: <Experience />,
-    about: <About contactId={onAbout ? 'contact' : undefined} />,
+    about: <About />,
   }
 
   return (
@@ -76,7 +73,6 @@ function App() {
         </Hero>
         {/* About Me is sized to fit one screen, so bring all of it into view */}
         <Sections active={section} onSelect={(id) => (id === 'about' ? goToSection(id) : selectSection(id))} panels={panels} />
-        {!onAbout && <Contact />}
       </main>
       <Footer />
     </div>

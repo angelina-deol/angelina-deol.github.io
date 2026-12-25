@@ -53,7 +53,7 @@ scene completely disabled.
     positioning.
 4.  Implement selected project cards.
 5.  Implement experience.
-6.  Implement About and Contact.
+6.  Implement About, including the contact links.
 7.  Add résumé, GitHub, LinkedIn and email links using verified URLs or
     clearly marked placeholders.
 8.  Test desktop and mobile layouts.
@@ -69,7 +69,6 @@ src/
     Projects.tsx
     Experience.tsx
     About.tsx
-    Contact.tsx
     Footer.tsx
   data/
     projects.ts

@@ -32,7 +32,9 @@ export function Header({ onNavigate }: { onNavigate: (id: SectionId) => void }) 
             <li>
               <a href={site.resume} target="_blank" rel="noreferrer">Résumé</a>
             </li>
-            <li><a href="#contact">Contact</a></li>
+            <li>
+              <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            </li>
           </ul>
         </nav>
       </div>

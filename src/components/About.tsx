@@ -33,8 +33,7 @@ const cards = [
   },
 ]
 
-/** `contactId` makes the cards the target of the Contact link while this section is showing. */
-export function About({ contactId }: { contactId?: string }) {
+export function About() {
   return (
     <div className="container about">
       <div className="about-copy">
@@ -56,7 +55,7 @@ export function About({ contactId }: { contactId?: string }) {
           <p className="about-aspiration">Making technology more accessible, practical, and enjoyable for everyone</p>
         </div>
         <TechStack />
-        <div id={contactId}>
+        <div>
           <h3 className="about-label">Résumé & contact</h3>
           <ul className="contact-cards">
             {cards.map(({ name, detail, href, color, icon }) => (

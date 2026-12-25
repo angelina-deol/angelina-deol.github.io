@@ -257,8 +257,8 @@ Suggested accessible label: `Toggle light and night mode`.
 
 ## 5. Website information architecture
 
-Page order: hero with workstation, selected work, experience, about,
-contact. The page scrolls normally throughout. Projects, experience and
+Page order: hero with workstation, selected work, experience, about.
+The page scrolls normally throughout. Projects, experience and
 about share one tabbed area. Keep it easy to scan.
 
 ### Navigation
@@ -267,7 +267,7 @@ about share one tabbed area. Keep it easy to scan.
 -   My Work (opens Projects; Experience is a tab beside it)
 -   About Me
 -   Résumé (opens/downloads PDF)
--   Optional Contact link if it fits without crowding.
+-   LinkedIn (opens the profile in a new tab)
 
 Keep navigation simple and consistent.
 
@@ -286,7 +286,7 @@ Keep navigation simple and consistent.
 A quiet "scroll for all my work" prompt closes the hero. The work opens
 with one centred pill of three tabs: Projects, Experience, About Me.
 Choosing one pushes that part of the page sideways to the new section;
-the rest of the page stays put. Contact follows below.
+the rest of the page stays put.
 There is no "Selected work" heading and no skill filter.
 
 ### Project showcase
@@ -345,8 +345,7 @@ in the latest résumé.
 Layout follows the structure of Sierra McRay's about section: name,
 text, aspiration, self-scrolling tech stack (with arrows and a pause
 button), résumé and contact cards, and a photo on the right. It uses
-Angelina's own content and styling. The Contact section is hidden while
-About Me is open, because the cards already cover it. The section is
+Angelina's own content and styling. The section is
 sized so that all of it, links included, fits one screen; opening it
 brings it fully into view.
 
@@ -356,7 +355,7 @@ into a long biography.
 
 ### Contact
 
-Clear links to: - Email - LinkedIn - GitHub - Résumé
+No separate section. The cards in About Me link to: - Email - LinkedIn - GitHub - Résumé
 
 ------------------------------------------------------------------------
 
