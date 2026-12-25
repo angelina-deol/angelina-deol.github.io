@@ -1,12 +1,10 @@
 export function About() {
   return (
     <section id="about" className="section container split" aria-labelledby="about-heading">
-      <h2 id="about-heading">About</h2>
+      <h2 id="about-heading">A little about me</h2>
       <p className="prose">
-        I’m a Computer Science student at the University of Illinois Urbana-Champaign, graduating in
-        May 2027. I spent spring 2026 at the University of Edinburgh studying computer vision,
-        natural language processing and databases. Away from code, I DJ, play guitar and piano, and
-        dance, and I’m interested in game design and visual creativity.
+        Outside of building software, I spend my time DJing, playing guitar and piano, learning new dance choreographies, and exploring game design. 
+        I love experimenting with different forms of creativity, whether that’s through music, movement, or making something from scratch.
       </p>
     </section>
   )
