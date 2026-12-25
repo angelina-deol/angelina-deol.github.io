@@ -623,8 +623,7 @@ input[type='range'] {
   inset: 0 0 auto;
 }
 
-.project-list,
-.role-list {
+.project-list {
   display: grid;
   gap: clamp(3rem, 6vw, 4.5rem);
 }
@@ -696,9 +695,21 @@ input[type='range'] {
 .project-title {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 var(--space-m);
+  align-items: center;
+  gap: 0 0.875rem;
+}
+
+.project-title .link-list {
+  margin-left: auto;
+}
+
+/* Phones: tags drop below the name and links */
+@media (max-width: 47.99rem) {
+  .project-title .tags {
+    order: 1;
+    width: 100%;
+    margin-bottom: 0.375rem;
+  }
 }
 
 .project-summary {
@@ -714,16 +725,21 @@ input[type='range'] {
   border-radius: 1.5rem;
 }
 
-.highlights {
-  display: grid;
-  gap: 0.5rem;
-  max-width: 68ch;
-  padding-left: 1.125rem;
-  list-style: disc;
+/* Translucent, so they sit quietly on any background */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
 }
 
-.highlights ::marker {
-  color: var(--color-wood);
+.tags li {
+  padding: 0.1875rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  color: color-mix(in srgb, var(--color-text) 78%, var(--color-background));
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 /* Project demos */
@@ -942,6 +958,11 @@ input[type='range'] {
     animation: nudge 1.8s ease-in-out infinite;
   }
 
+  /* The track draws itself from left to right each time the section opens */
+  .track-wave i {
+    animation: draw-bar 0.5s calc(var(--index) * 7ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
   .section-thumb {
     transition: translate 0.55s cubic-bezier(0.3, 0, 0.1, 1);
   }
@@ -999,6 +1020,12 @@ input[type='range'] {
   }
 }
 
+@keyframes draw-bar {
+  from {
+    transform: scaleY(0);
+  }
+}
+
 @keyframes nudge {
   50% {
     transform: translateY(5px);
@@ -1023,10 +1050,86 @@ input[type='range'] {
   }
 }
 
-/* Experience */
-.role-title {
-  margin-block: 0.25rem var(--space-s);
+/* Experience: three internships as lit sections of one audio track */
+.track {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.track-date {
+  font-weight: 600;
+}
+
+.track-wave {
+  display: flex;
+  align-items: center;
+  height: 4rem;
+  margin-block: 0.5rem 1.25rem;
+}
+
+.track-wave i {
+  flex: 1;
+  height: var(--height);
+  margin-right: clamp(1px, 0.25vw, 3px);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-text) 16%, transparent);
+}
+
+.track-wave i:nth-child(-n + 12) {
+  background: var(--color-accent);
+}
+
+.track-title {
   color: var(--color-text-secondary);
+}
+
+.track-lead {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.track-lead strong {
+  display: block;
+  font-size: 3.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.track-more {
+  margin-top: 0.75rem;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.track .tags {
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  /* The track runs on without a break; only the text keeps its distance */
+  .track-copy {
+    padding-right: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .track-role:last-child .track-wave {
+    mask-image: linear-gradient(to right, #000 25%, transparent);
+  }
+}
+
+@media (max-height: 44rem) {
+  .track-wave {
+    height: 3.25rem;
+    margin-bottom: 0.875rem;
+  }
 }
 
 /* About and contact */

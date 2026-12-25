@@ -305,8 +305,8 @@ There is no "Selected work" heading and no skill filter.
 ### Selected work
 
 Order: InterviewOS, Aurivo, SoundCheck. Each card shows only the demo
-stage, the project name, a one-line tagline, and the live demo and
-GitHub links where available. A whole card fits on one screen.
+stage, the project name with its major technologies as translucent
+tags, a one-line tagline, and the live demo and GitHub links where available. A whole card fits on one screen.
 
 Prioritize projects with meaningful engineering substance. Do not imply
 that every project is production-ready or deployed if it is not.
@@ -324,6 +324,11 @@ Do not invent links, metrics, users, performance improvements or project
 status. Use placeholders where information is missing.
 
 ### Experience
+
+One audio track runs across the section, drawn to scale, with the three
+summer internships lit as sections of it, newest first. Each role shows
+one large result, two short lines and its main technologies. No bullet
+lists. On phones the roles stack, each with its own stretch of track.
 
 Keep this section concise and reverse chronological. Use the latest
 résumé as the source of truth. Do not invent employer details, dates or

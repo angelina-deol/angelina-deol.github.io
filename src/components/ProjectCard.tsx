@@ -3,6 +3,7 @@ import type { ComponentType } from 'react'
 import type { Project } from '../data/projects'
 import { useInView } from '../hooks/useInView'
 import { useReducedMotion } from '../hooks/useReducedMotion'
+import { Tags } from './Tags'
 import { AurivoDemo } from './widgets/AurivoDemo'
 import { InterviewDemo } from './widgets/InterviewDemo'
 
@@ -12,7 +13,7 @@ const demos: Record<string, ComponentType<{ playing: boolean; onTakeOver: () => 
 }
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { id, name, summary, screenshot, github, live, placeholder } = project
+  const { id, name, summary, tags, screenshot, github, live, placeholder } = project
   const Demo = demos[id]
   const reducedMotion = useReducedMotion()
   const [cardRef, entered] = useInView<HTMLElement>({ once: true, threshold: 0.08 })
@@ -59,6 +60,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="project-body">
         <div className="project-title">
           <h3>{name}</h3>
+          {tags.length > 0 && <Tags items={tags} />}
           {(live || github) && (
             <ul className="link-list">
               {live && (

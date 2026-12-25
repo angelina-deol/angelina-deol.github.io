@@ -2,39 +2,46 @@ export type Role = {
   company: string
   title: string
   timeframe: string
-  highlights: string[]
+  /** The one result to remember, shown large. */
+  lead: { figure: string; text: string }
+  more: string[]
+  tags: string[]
 }
 
-// Source of truth: public/resume/Angelina_Deol_Resume.pdf
+// Source of truth: public/resume/Angelina_Deol_Resume.pdf. Newest first; each role is a June to
+// August internship, one year apart, which is what the track in Experience.tsx is drawn from.
 export const experience: Role[] = [
   {
     company: 'Mamsys',
     title: 'Software Engineer Intern',
-    timeframe: 'Jun 2026 – Aug 2026',
-    highlights: [
-      'Engineered an MCP client that lets LLM agents discover and execute 50+ CRM tools for lead management and sales automation.',
-      'Architected an agent orchestration framework with schema validation, multi-step tool calling and session management.',
-      'Improved agent reliability by 15% by debugging tool selection and execution failures across 100+ workflow evaluations.',
+    timeframe: 'Jun – Aug 2026',
+    lead: { figure: '50+', text: 'CRM tools that AI agents can discover and run, through an MCP client I engineered.' },
+    more: [
+      'Made agents 15% more reliable by debugging failures across 100+ workflow evaluations.',
+      'Architected the framework that orchestrates them, from schema validation to multi-step tool calls.',
     ],
+    tags: ['MCP', 'LLM agents'],
   },
   {
     company: 'Mamsys',
     title: 'R&D Software Engineer Intern',
-    timeframe: 'Jun 2025 – Aug 2025',
-    highlights: [
-      'Developed a RAG-based BI document generator that automates lead research and reduced manual effort by about 25%.',
-      'Designed a lead scoring framework using business fit, AI readiness and engagement signals.',
-      'Implemented an evaluation pipeline using feedback from 100+ sales and marketing stakeholders.',
+    timeframe: 'Jun – Aug 2025',
+    lead: { figure: '~25%', text: 'less manual effort in lead research, with a RAG-based document generator.' },
+    more: [
+      'Built an evaluation pipeline on feedback from 100+ sales and marketing stakeholders.',
+      'Designed a lead scoring framework from business fit, AI readiness and engagement.',
     ],
+    tags: ['RAG', 'Evaluation'],
   },
   {
     company: 'Techjockey',
     title: 'Software Engineer Intern',
-    timeframe: 'Jun 2024 – Aug 2024',
-    highlights: [
-      'Developed a cross-platform Flutter app serving 1,000+ users.',
-      'Architected a reusable Flutter/Dart UI component library.',
-      'Reduced app load times by 45% through profiling, widget optimization and caching.',
+    timeframe: 'Jun – Aug 2024',
+    lead: { figure: '45%', text: 'shorter app load times, through profiling, widget optimization and caching.' },
+    more: [
+      'Developed a cross-platform app serving 1,000+ users.',
+      'Architected a reusable UI component library.',
     ],
+    tags: ['Flutter', 'Dart'],
   },
 ]
