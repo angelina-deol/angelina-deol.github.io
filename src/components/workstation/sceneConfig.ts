@@ -9,14 +9,12 @@ export const models = {
   lampOn: '/models/lamp-on.glb',
 }
 
-const heritageTeal = '#17443f'
-
 /** Colours as they appear on screen in Light Mode, where the sun reaches them. */
 export const palette = {
-  rug: heritageTeal,
-  monitor: heritageTeal,
-  monitorStand: '#3f3226', // dark bronze
-  incense: '#a87552', // burnt clay
+  rug: '#dc4438', // tomato red, the signature accent
+  monitor: '#353535', // dark charcoal
+  monitorStand: '#353535',
+  incense: '#b77d53', // earthy terracotta
   hardware: '#b69a68', // antique ochre, for the DJ controller's faders
 }
 

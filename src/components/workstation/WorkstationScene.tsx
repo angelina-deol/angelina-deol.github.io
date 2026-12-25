@@ -393,9 +393,9 @@ function recolorDesk(scene: THREE.Object3D) {
     if (!(object instanceof THREE.Mesh)) return
     const material = object.material as THREE.MeshStandardMaterial
     material.onBeforeCompile = (shader) => {
-      shader.uniforms.rugColor = { value: materialColor(palette.rug, 0.012) }
+      shader.uniforms.rugColor = { value: materialColor(palette.rug, 0.022) }
       shader.uniforms.incenseColor = { value: materialColor(palette.incense) }
-      shader.uniforms.monitorColor = { value: materialColor(palette.monitor, 0.012, 0.9) }
+      shader.uniforms.monitorColor = { value: materialColor(palette.monitor, 0.03, 0.9) }
       shader.uniforms.standColor = { value: materialColor(palette.monitorStand) }
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vPlace;')

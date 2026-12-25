@@ -113,9 +113,9 @@ consistency:
   Warm accent      `#B96D54`          Small highlights
   Soft blue        `#C9DDE0`          3D scene backdrop
   Dark object      `#242426`          Chair, controller and details
-  Heritage teal    `#17443F`          Rug and monitor frame, the scene's defining accent
-  Dark bronze      `#3F3226`          Monitor stand
-  Burnt clay       `#A87552`          Incense props, matte ceramic
+  Tomato red       `#DC4438`          Rug, the workstation's signature accent
+  Dark charcoal    `#353535`          Monitor frame and stand
+  Earthy terracotta `#B77D53`         Incense props, matte ceramic
   Antique ochre    `#B69A68`          Tiny hardware accents on the DJ controller
 
 The last four are applied as material overrides on the original models
