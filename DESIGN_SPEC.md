@@ -263,7 +263,8 @@ about share one tabbed area. Keep it easy to scan.
 
 ### Navigation
 
--   Angelina Deol wordmark/name.
+-   Angelina Deol wordmark/name, with a short status beside it
+    ("Looking for new-grad roles").
 -   My Work (opens Projects; Experience is a tab beside it)
 -   About Me
 -   Résumé (opens/downloads PDF)

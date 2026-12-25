@@ -203,6 +203,18 @@ main:focus {
   gap: 0 clamp(0.875rem, 2.5vw, 1.5rem);
 }
 
+.header-name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+.header-status {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
 .wordmark {
   padding-block: 0.5rem;
   font-weight: 600;
@@ -219,7 +231,7 @@ main:focus {
 }
 
 /* On phones the name scrolls away and only the links stay pinned */
-@media (max-width: 40rem) {
+@media (max-width: 44rem) {
   .header {
     top: -2.75rem;
   }
@@ -1458,8 +1470,16 @@ input[type='range'] {
   }
 }
 
-/* Smallest phones: keep all five header links on one line */
+/* Smallest phones: keep the header links on one line */
 @media (max-width: 22rem) {
+  .header-name {
+    gap: 0.5rem;
+  }
+
+  .header-status {
+    font-size: 0.8125rem;
+  }
+
   .header nav a {
     font-size: 0.75rem;
     white-space: nowrap;
