@@ -96,7 +96,7 @@ export function Workstation({ dark, onToggleTheme }: WorkstationProps) {
         <img
           className={ready ? 'workstation-poster is-hidden' : 'workstation-poster'}
           src={dark ? '/images/workstation-night.webp' : '/images/workstation-light.webp'}
-          alt="Isometric 3D workstation: a wooden desk with a code editor on the monitor and a DJ controller, a floor lamp, and Coco the black pug sitting on a sage green rug beside the chair"
+          alt="Isometric 3D workstation: a wooden desk with a code editor on the monitor and a DJ controller, a floor lamp, and Coco the black pug sitting on a burgundy rug beside the chair"
           width={1168}
           height={800}
         />

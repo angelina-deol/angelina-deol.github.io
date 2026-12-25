@@ -351,10 +351,14 @@ function Lamp({ dark }: { dark: boolean }) {
   )
 }
 
-/** The material colour that ends up as `target` on screen under the scene's lights and tone mapping. */
-function materialColor(target: string) {
+/**
+ * The material colour that ends up as `target` on screen under the scene's lights and tone mapping.
+ * `toe` is what tone mapping takes off the darks, less any sheen that lifts them again.
+ * `light` is how strongly the surface is lit: 1.41 facing up, about 0.9 for the monitor's front.
+ */
+function materialColor(target: string, toe = 0.04, light = 1.41) {
   const { r, g, b } = new THREE.Color(target)
-  const beforeLight = (channel: number) => (channel + 0.04) / 1.41
+  const beforeLight = (channel: number) => (channel + toe) / light
   return new THREE.Color(beforeLight(r), beforeLight(g), beforeLight(b))
 }
 
@@ -367,9 +371,10 @@ function recolorDesk(scene: THREE.Object3D) {
     if (!(object instanceof THREE.Mesh)) return
     const material = object.material as THREE.MeshStandardMaterial
     material.onBeforeCompile = (shader) => {
-      shader.uniforms.rugColor = { value: materialColor(palette.rug) }
+      shader.uniforms.rugColor = { value: materialColor(palette.rug, 0.022) }
       shader.uniforms.incenseColor = { value: materialColor(palette.incense) }
-      shader.uniforms.monitorColor = { value: materialColor(palette.monitor) }
+      shader.uniforms.monitorColor = { value: materialColor(palette.monitor, 0.022, 0.9) }
+      shader.uniforms.standColor = { value: materialColor(palette.monitorStand) }
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vPlace;')
         .replace(
@@ -383,6 +388,7 @@ function recolorDesk(scene: THREE.Object3D) {
           uniform vec3 rugColor;
           uniform vec3 incenseColor;
           uniform vec3 monitorColor;
+          uniform vec3 standColor;
           varying vec3 vPlace;
           float within(vec3 low, vec3 high) {
             return step(low.x, vPlace.x) * step(low.y, vPlace.y) * step(low.z, vPlace.z)
@@ -401,6 +407,8 @@ function recolorDesk(scene: THREE.Object3D) {
           // The foot meets the desk top, so there only its orange counts as monitor
           float isMonitor = within(vec3(0.23, 0.334, -0.145), vec3(0.315, 0.62, 0.185))
             * max(step(0.338, vPlace.y), smoothstep(0.3, 0.45, red));
+          // The foot is below the frame and the neck is behind it
+          float isStand = max(step(vPlace.y, 0.389), step(0.294, vPlace.x) * step(vPlace.y, 0.475));
           // Flecks of red that the texture leaves on the chair and desk legs
           float isStray = isRed * step(vPlace.y, 0.3) * (1.0 - isRug);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.06, 0.022, 0.012), isStray);
@@ -411,7 +419,7 @@ function recolorDesk(scene: THREE.Object3D) {
           // 0.76 and 0.78 are the average reds there; dividing keeps the texture's light and dark
           diffuseColor.rgb = mix(diffuseColor.rgb, rugColor * red / 0.76, isRug);
           diffuseColor.rgb = mix(diffuseColor.rgb, incenseColor * red / 0.78, isIncense);
-          diffuseColor.rgb = mix(diffuseColor.rgb, monitorColor, isMonitor);`,
+          diffuseColor.rgb = mix(diffuseColor.rgb, mix(monitorColor, standColor, isStand), isMonitor);`,
         )
         .replace(
           '#include <roughnessmap_fragment>',

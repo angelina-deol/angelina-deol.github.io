@@ -11,9 +11,10 @@ export const models = {
 
 /** Colours as they appear on screen in Light Mode, where the sun reaches them. */
 export const palette = {
-  rug: '#a4ad98', // muted sage
-  incense: '#bd8068', // dusty terracotta
-  monitor: '#514b43', // dark espresso
+  rug: '#702d43', // wine burgundy
+  incense: '#d9a441', // warm marigold
+  monitor: '#397d80', // deep teal
+  monitorStand: '#343536', // dark charcoal
 }
 
 /** `frame` is the world-space area that must always stay in view. */
