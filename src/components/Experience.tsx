@@ -2,8 +2,8 @@ import { experience } from '../data/experience'
 
 export function Experience() {
   return (
-    <section id="experience" className="section container" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Experience</h2>
+    <div className="container">
+      <h2 className="visually-hidden">Experience</h2>
       <ol className="role-list">
         {experience.map((role) => (
           <li key={role.company + role.timeframe} className="split">
@@ -20,6 +20,6 @@ export function Experience() {
           </li>
         ))}
       </ol>
-    </section>
+    </div>
   )
 }

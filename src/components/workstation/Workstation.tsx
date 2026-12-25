@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 import { useInView } from '../../hooks/useInView'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { MixPlayer } from '../MixPlayer'
+import { CocoBar } from './CocoBar'
+import type { ViewName } from './sceneConfig'
 
 const WorkstationScene = lazy(() => import('./WorkstationScene'))
 
@@ -43,30 +45,47 @@ export function Workstation({ dark, onToggleTheme }: WorkstationProps) {
   const [pets, setPets] = useState(0)
   const [mixOpen, setMixOpen] = useState(false)
   const [playing, setPlaying] = useState(false)
-  const [atDecks, setAtDecks] = useState(false)
+  const [view, setView] = useState<ViewName>('room')
   const [playRequest, setPlayRequest] = useState(0)
   const mixButton = useRef<HTMLButtonElement>(null)
+  const cocoButton = useRef<HTMLButtonElement>(null)
 
   const pet = useCallback(() => setPets((count) => count + 1), [])
   const markReady = useCallback(() => setReady(true), [])
   const markFailed = useCallback(() => setReady(false), [])
 
+  // From across the room, go to Coco first; he reacts once the camera arrives
+  const visitCoco = useCallback(() => {
+    if (view === 'coco' || !ready) pet()
+    else setView('coco')
+  }, [view, ready, pet])
+  const arrive = useCallback(
+    (reached: ViewName) => {
+      if (reached === 'coco') pet()
+    },
+    [pet],
+  )
+  const leaveCoco = () => {
+    setView('room')
+    cocoButton.current?.focus({ preventScroll: true })
+  }
+
   const sitAtDecks = useCallback(() => {
     setMixOpen(true)
-    setAtDecks(true)
+    setView('decks')
     setPlayRequest((count) => count + 1)
   }, [])
-  const standUp = useCallback(() => setAtDecks(false), [])
+  const standUp = useCallback(() => setView('room'), [])
   const closeMix = () => {
     setMixOpen(false)
-    setAtDecks(false)
+    if (view === 'decks') setView('room')
     setPlaying(false)
     mixButton.current?.focus({ preventScroll: true })
   }
 
   return (
     <div className="workstation">
-      <div className={atDecks && ready ? 'workstation-stage is-at-decks' : 'workstation-stage'} ref={stageRef}>
+      <div className={view !== 'room' && ready ? 'workstation-stage is-close-up' : 'workstation-stage'} ref={stageRef}>
         <img
           className={ready ? 'workstation-poster is-hidden' : 'workstation-poster'}
           src={dark ? '/images/workstation-night.webp' : '/images/workstation-light.webp'}
@@ -84,8 +103,9 @@ export function Workstation({ dark, onToggleTheme }: WorkstationProps) {
                   pets={pets}
                   reducedMotion={reducedMotion}
                   active={inView}
-                  onPet={pet}
-                  atDecks={atDecks}
+                  onPet={visitCoco}
+                  view={view}
+                  onArrive={arrive}
                   onOpenMix={sitAtDecks}
                   onToggleTheme={onToggleTheme}
                   onReady={markReady}
@@ -94,11 +114,12 @@ export function Workstation({ dark, onToggleTheme }: WorkstationProps) {
             </Suspense>
           </SceneBoundary>
         )}
+        {view === 'coco' && ready && <CocoBar onPet={pet} onStandUp={leaveCoco} />}
         {mixOpen && (
           <MixPlayer
             playRequest={playRequest}
             playing={playing}
-            floating={atDecks && ready && inView}
+            floating={view === 'decks' && ready && inView}
             onPlayingChange={setPlaying}
             onStandUp={standUp}
             onClose={closeMix}
@@ -106,7 +127,7 @@ export function Workstation({ dark, onToggleTheme }: WorkstationProps) {
         )}
       </div>
       <div className="workstation-controls" role="group" aria-label="Explore my workstation">
-        <button type="button" className="pill" onClick={pet}>
+        <button type="button" className="pill" ref={cocoButton} onClick={visitCoco}>
           Pet Coco
         </button>
         <button type="button" className="pill" ref={mixButton} aria-expanded={mixOpen} onClick={sitAtDecks}>

@@ -4,13 +4,16 @@ import { Fragment, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import type { ReactNode } from 'react'
 import * as THREE from 'three'
 import { MonitorScreen } from './MonitorScreen'
+import { playClick } from '../../clickSound'
 import { models, placement, views } from './sceneConfig'
+import type { ViewName } from './sceneConfig'
 
 export type WorkstationSceneProps = {
   dark: boolean
   playing: boolean
-  /** Zooms in on the DJ controller. */
-  atDecks: boolean
+  view: ViewName
+  /** Called once the camera has finished moving. */
+  onArrive: (view: ViewName) => void
   /** Increments every time Coco is petted. */
   pets: number
   reducedMotion: boolean
@@ -40,47 +43,67 @@ function useModel(url: string) {
 
 const ZOOM_SECONDS = 1.2
 
-const directions = {
-  room: new THREE.Vector3(...views.room.direction).normalize(),
-  decks: new THREE.Vector3(...views.decks.direction).normalize(),
+type Pose = { target: THREE.Vector3; direction: THREE.Vector3; frame: { width: number; height: number } }
+
+function poseOf(view: ViewName): Pose {
+  const { target, direction, frame } = views[view]
+  return {
+    target: new THREE.Vector3(...target),
+    direction: new THREE.Vector3(...direction).normalize(),
+    frame: { ...frame },
+  }
 }
 
-/** Frames the scene: `progress` runs from the whole room (0) to the decks (1). */
-function frameView(camera: THREE.Camera, width: number, height: number, progress: number) {
+function blend(from: Pose, to: Pose, amount: number): Pose {
+  const between = (a: number, b: number) => a * (b / a) ** amount
+  return {
+    target: from.target.clone().lerp(to.target, amount),
+    direction: from.direction.clone().lerp(to.direction, amount).normalize(),
+    frame: {
+      width: between(from.frame.width, to.frame.width),
+      height: between(from.frame.height, to.frame.height),
+    },
+  }
+}
+
+function applyPose(camera: THREE.Camera, { target, direction, frame }: Pose, width: number, height: number) {
   if (!(camera instanceof THREE.OrthographicCamera)) return
-  const { room, decks } = views
-  const eased = THREE.MathUtils.smootherstep(progress, 0, 1)
-  const target = new THREE.Vector3(...room.target).lerp(new THREE.Vector3(...decks.target), eased)
-  // Short stages (phones) need more room above the decks for the floating player
-  if (height < 340) target.y += 0.035 * eased
-  const direction = directions.room.clone().lerp(directions.decks, eased).normalize()
-  const zoomFor = ({ frame }: { frame: { width: number; height: number } }) =>
-    Math.min(width / frame.width, height / frame.height)
   camera.position.copy(target).addScaledVector(direction, 6)
   camera.lookAt(target)
-  camera.zoom = zoomFor(room) * (zoomFor(decks) / zoomFor(room)) ** eased
+  camera.zoom = Math.min(width / frame.width, height / frame.height)
+  // Close up on short stages (phones), leave more room above for the floating controls
+  if (height < 340) camera.position.y += Math.max(0, 0.4 - frame.height) * 0.4
   camera.updateProjectionMatrix()
 }
 
-function CameraRig({ atDecks, reducedMotion }: { atDecks: boolean; reducedMotion: boolean }) {
-  const progress = useRef(0)
+type CameraRigProps = { view: ViewName; reducedMotion: boolean; onArrive: (view: ViewName) => void }
+
+/** Moves the camera from wherever it is to the requested view. */
+function CameraRig({ view, reducedMotion, onArrive }: CameraRigProps) {
+  const pose = useRef(poseOf('room'))
+  const move = useRef({ view: 'room' as ViewName, from: poseOf('room'), to: poseOf('room'), progress: 1 })
   const camera = useThree((state) => state.camera)
   const size = useThree((state) => state.size)
   const invalidate = useThree((state) => state.invalidate)
-  const goal = atDecks ? 1 : 0
 
   useLayoutEffect(() => {
-    frameView(camera, size.width, size.height, progress.current)
+    applyPose(camera, pose.current, size.width, size.height)
     invalidate()
   }, [camera, size, invalidate])
 
-  useEffect(() => invalidate(), [goal, invalidate])
+  useEffect(() => {
+    if (move.current.view === view) return
+    move.current = { view, from: pose.current, to: poseOf(view), progress: 0 }
+    invalidate()
+  }, [view, invalidate])
 
   useFrame((_, delta) => {
-    if (progress.current === goal) return
-    const step = reducedMotion ? 1 : Math.min(delta, 0.05) / ZOOM_SECONDS
-    progress.current += THREE.MathUtils.clamp(goal - progress.current, -step, step)
-    frameView(camera, size.width, size.height, progress.current)
+    const current = move.current
+    if (current.progress >= 1) return
+    current.progress = reducedMotion ? 1 : Math.min(1, current.progress + Math.min(delta, 0.05) / ZOOM_SECONDS)
+    pose.current = blend(current.from, current.to, THREE.MathUtils.smootherstep(current.progress, 0, 1))
+    applyPose(camera, pose.current, size.width, size.height)
+    if (current.progress >= 1) onArrive(current.view)
     invalidate()
   })
 
@@ -173,6 +196,7 @@ function Hotspot({ label, position, size, labelHeight, onSelect }: HotspotProps)
         visible={false}
         onClick={(event) => {
           event.stopPropagation()
+          void playClick()
           onSelect()
         }}
         onPointerOver={(event) => {
@@ -266,9 +290,10 @@ function Coco({ pets, reducedMotion }: { pets: number; reducedMotion: boolean })
       <group ref={group} position={position} rotation-y={rotationY}>
         <primitive object={scene} scale={scale} />
       </group>
+      {/* Beside his head in the close-up, clear of the controls above him */}
       {pets > 0 && (
-        <Html key={pets} position={[position[0], 0.25, position[2]]} center zIndexRange={[5, 0]}>
-          <svg className="coco-heart" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <Html key={pets} position={[position[0] + 0.05, 0.18, position[2] + 0.044]} center zIndexRange={[5, 0]}>
+          <svg className="coco-heart" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
             <path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.6A5 5 0 0 1 22 8c0 4-3 7.5-10 13Z" />
           </svg>
         </Html>
@@ -340,7 +365,7 @@ function Desk({ children, onReady }: { children: ReactNode; onReady: () => void 
 const [cocoX, , cocoZ] = placement.coco.position
 
 export default function WorkstationScene(props: WorkstationSceneProps) {
-  const { dark, playing, atDecks, pets, reducedMotion, active, onPet, onOpenMix, onToggleTheme, onReady } = props
+  const { dark, playing, view, onArrive, pets, reducedMotion, active, onPet, onOpenMix, onToggleTheme, onReady } = props
 
   return (
     <Canvas
@@ -352,7 +377,7 @@ export default function WorkstationScene(props: WorkstationSceneProps) {
       gl={{ alpha: true, antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 0.95 }}
       aria-hidden="true"
     >
-      <CameraRig atDecks={atDecks} reducedMotion={reducedMotion} />
+      <CameraRig view={view} reducedMotion={reducedMotion} onArrive={onArrive} />
       <Lighting dark={dark} reducedMotion={reducedMotion} />
       <mesh rotation-x={-Math.PI / 2} position-y={-0.001} receiveShadow>
         <planeGeometry args={[12, 12]} />
@@ -366,9 +391,11 @@ export default function WorkstationScene(props: WorkstationSceneProps) {
           <Lamp dark={dark} />
         </Desk>
       </Suspense>
-      {!atDecks && (
+      {view !== 'decks' && (
+        <Hotspot label="Pet Coco" position={[cocoX, 0.1, cocoZ]} size={[0.18, 0.2, 0.18]} labelHeight={0.27} onSelect={onPet} />
+      )}
+      {view === 'room' && (
         <>
-          <Hotspot label="Pet Coco" position={[cocoX, 0.1, cocoZ]} size={[0.18, 0.2, 0.18]} labelHeight={0.27} onSelect={onPet} />
           <Hotspot label="Play my latest mix" position={[0.2, 0.36, -0.33]} size={[0.18, 0.05, 0.32]} labelHeight={0.46} onSelect={onOpenMix} />
           <Hotspot label={dark ? 'Lights on' : 'Lights off'} position={[0.3, 0.4, 0.64]} size={[0.22, 0.8, 0.22]} labelHeight={0.88} onSelect={onToggleTheme} />
         </>

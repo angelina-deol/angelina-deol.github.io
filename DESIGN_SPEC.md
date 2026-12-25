@@ -185,10 +185,11 @@ Only three interactions are required for the initial release:
 
 #### A. Pet Coco
 
--   Coco sits beside the chair. Her model has no rig, so there is no
+-   Coco sits beside the chair. His model has no rig, so there is no
     sleeping or waking animation.
--   On click/tap she does a small bounce and head tilt, and a heart
-    appears.
+-   On click/tap the camera moves in close, then he does a small bounce
+    and head tilt and a heart appears. Visitors can pet him again or
+    "Stand up" to zoom back out.
 -   Keep the interaction short and charming, not a complex pet
     simulation.
 
@@ -249,7 +250,8 @@ Suggested accessible label: `Toggle light and night mode`.
 ## 5. Website information architecture
 
 Page order: hero with workstation, selected work, experience, about,
-contact. The page scrolls normally throughout. Keep it easy to scan.
+contact. The page scrolls normally throughout. Projects, experience and
+about share one tabbed area. Keep it easy to scan.
 
 ### Navigation
 
@@ -284,10 +286,12 @@ Suggested copy:
 A short UIUC reference may be included if useful, but avoid making the
 hero too text-heavy.
 
-### Hero scroll prompt and section links
+### Hero scroll prompt and section tabs
 
 A quiet "scroll for all my work" prompt closes the hero. The work opens
-with one centred pill of three links: Projects, Experience, About Me.
+with one centred pill of three tabs: Projects, Experience, About Me.
+Choosing one pushes that part of the page sideways to the new section;
+the rest of the page stays put. Contact follows below.
 There is no "Selected work" heading and no skill filter.
 
 ### Project showcase

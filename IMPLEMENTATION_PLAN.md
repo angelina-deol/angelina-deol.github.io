@@ -107,7 +107,7 @@ proceeding.
 
 ## 1B. Project showcase
 
-See "Hero scroll prompt and section links" and "Project showcase" in `DESIGN_SPEC.md`.
+See "Hero scroll prompt and section tabs" and "Project showcase" in `DESIGN_SPEC.md`.
 Normal page scroll only. Build with CSS, `IntersectionObserver` and
 small React components; no animation library. Every demo must pause
 off-screen, offer a pause control and respect `prefers-reduced-motion`.
@@ -229,8 +229,8 @@ next.
 
 ### 4A. Pet Coco
 
-**Behavior** 1. Coco sits beside the chair. 2. Clicking/tapping her
-triggers a small bounce and head tilt. 3. A heart appears briefly.
+**Behavior** 1. Coco sits beside the chair. 2. Clicking/tapping
+him zooms in, then triggers a small bounce and head tilt. 3. A heart appears briefly.
 
 **Implementation notes** - Prefer existing model animations if
 available. - If the model has no rig, use a small transform animation

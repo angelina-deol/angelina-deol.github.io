@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { site } from '../data/site'
 
-export function Hero({ children }: { children: ReactNode }) {
+export function Hero({ children, onSeeWork }: { children: ReactNode; onSeeWork: () => void }) {
   return (
     <section className="hero container" aria-labelledby="hero-heading">
       <div className="hero-copy">
@@ -23,7 +23,14 @@ export function Hero({ children }: { children: ReactNode }) {
         </div>
       </div>
       {children}
-      <a className="scroll-prompt" href="#projects">
+      <a
+        className="scroll-prompt"
+        href="#projects"
+        onClick={(event) => {
+          event.preventDefault()
+          onSeeWork()
+        }}
+      >
         scroll for all my work <span aria-hidden="true">↓</span>
       </a>
     </section>

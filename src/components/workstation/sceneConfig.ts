@@ -22,7 +22,15 @@ export const views = {
     target: [0.2, 0.42, -0.33] as Vector3Tuple,
     frame: { width: 0.36, height: 0.32 },
   },
+  /** Crouched in front of Coco. */
+  coco: {
+    direction: [-1, 0.5, 1.15] as Vector3Tuple,
+    target: [-0.07, 0.135, 0.175] as Vector3Tuple,
+    frame: { width: 0.34, height: 0.34 },
+  },
 }
+
+export type ViewName = keyof typeof views
 
 export const placement = {
   djController: { position: [0.2, 0.3477, -0.33] as Vector3Tuple, scale: 0.185, rotationY: -Math.PI / 2 },
