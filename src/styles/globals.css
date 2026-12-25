@@ -335,8 +335,9 @@ main:focus {
 /* Workstation */
 .workstation-stage {
   position: relative;
+  margin-block: 1rem;
   width: 100%;
-  height: clamp(17rem, 66vw, max(26rem, 100svh - 25.5rem));
+  height: clamp(17rem, 66vw, max(26rem, 100svh - 27.5rem));
   max-height: 44rem;
 }
 
