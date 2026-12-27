@@ -274,7 +274,7 @@ Keep navigation simple and consistent.
 ### Hero
 
 -   Short greeting: `Hey, I'm Angelina!`
--   One-line lead: `I build fun things that make a real-world difference.`
+-   One-line lead: `I build AI you can trust, and have fun using.`
 -   Under the lead, a quiet status line after a short accent rule:
     `Looking for new-grad roles`. No other supporting text or links.
 -   Desktop: the large heading runs from the left to the centre with the

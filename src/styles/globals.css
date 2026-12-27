@@ -316,10 +316,6 @@ main:focus {
   letter-spacing: -0.035em;
 }
 
-.hero-lead span {
-  white-space: nowrap;
-}
-
 .hero-lead {
   margin-top: var(--space-s);
   text-wrap: balance;
