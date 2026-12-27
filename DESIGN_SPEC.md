@@ -298,6 +298,10 @@ There is no "Selected work" heading and no skill filter.
     only while on screen, can be paused, and stop when the visitor takes
     over.
 -   Demos are labelled as illustrations and never imply real results.
+    Beyond the Audiogram is the exception: it shows the study's real
+    results, taken from its `outputs/results.json`.
+-   Beyond the Audiogram: a data study with no app, so its stage has a
+    single "Findings" view stepping through three conclusions.
 -   Aurivo: a waveform sweeps into a spectrogram with model attention.
 -   InterviewOS: a line of the candidate's own material becomes an
     interview question, across its three modes.
@@ -306,7 +310,7 @@ There is no "Selected work" heading and no skill filter.
 
 ### Selected work
 
-Order: InterviewOS, Aurivo, SoundCheck. Each card shows only the demo
+Order: Beyond the Audiogram, InterviewOS, Aurivo, SoundCheck. Each card shows only the demo
 stage, the project name with its major technologies as translucent
 tags, a one-line tagline, and the live demo and GitHub links where available. A whole card fits on one screen.
 

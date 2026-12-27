@@ -5,9 +5,11 @@ import { useInView } from '../hooks/useInView'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { Tags } from './Tags'
 import { AurivoDemo } from './widgets/AurivoDemo'
+import { FindingsDemo } from './widgets/FindingsDemo'
 import { InterviewDemo } from './widgets/InterviewDemo'
 
 const demos: Record<string, ComponentType<{ playing: boolean; onTakeOver: () => void }>> = {
+  audiogram: FindingsDemo,
   aurivo: AurivoDemo,
   interviewos: InterviewDemo,
 }
@@ -23,24 +25,30 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article id={id} className={placeholder ? 'project is-placeholder' : 'project'}>
-      {Demo && screenshot && (
+      {Demo && (
         <div ref={stageRef} className={`stage stage-${id}`}>
           <div className="stage-content">
-            {showApp ? (
+            {showApp && screenshot ? (
               <img src={screenshot.src} alt={screenshot.alt} width={1200} height={750} />
             ) : (
               <Demo playing={playing} onTakeOver={() => setPaused(true)} />
             )}
           </div>
           <div className="stage-tools">
-            <div className="segmented" role="group" aria-label={`${name} preview`}>
-              <button type="button" aria-pressed={!showApp} onClick={() => setShowApp(false)}>
-                How it works
-              </button>
-              <button type="button" aria-pressed={showApp} onClick={() => setShowApp(true)}>
-                The app
-              </button>
-            </div>
+            {screenshot ? (
+              <div className="segmented" role="group" aria-label={`${name} preview`}>
+                <button type="button" aria-pressed={!showApp} onClick={() => setShowApp(false)}>
+                  How it works
+                </button>
+                <button type="button" aria-pressed={showApp} onClick={() => setShowApp(true)}>
+                  The app
+                </button>
+              </div>
+            ) : (
+              <div className="segmented">
+                <span className="segmented-label">Findings</span>
+              </div>
+            )}
             {!showApp && !reducedMotion && (
               <button
                 type="button"

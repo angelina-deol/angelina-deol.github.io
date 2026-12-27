@@ -4,6 +4,7 @@ export type Project = {
   summary: string
   /** The major technologies only, so they fit beside the name. */
   tags: string[]
+  /** Leave out when there is no app to show; the stage then has a single Findings view. */
   screenshot?: { src: string; alt: string }
   github?: string
   live?: string
@@ -13,6 +14,14 @@ export type Project = {
 
 // Sources of truth: public/resume/Angelina_Deol_Resume.pdf and each project's README.
 export const projects: Project[] = [
+  {
+    // A data study with no app, so its stage shows findings only.
+    id: 'audiogram',
+    name: 'Beyond the Audiogram',
+    summary: 'How well does a hearing test predict the trouble people have in everyday listening?',
+    tags: ['Python', 'pandas', 'scikit-learn'],
+    github: 'https://github.com/angelina-deol/Beyond-the-Audiogram',
+  },
   {
     id: 'interviewos',
     name: 'InterviewOS',
