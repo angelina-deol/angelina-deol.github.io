@@ -23,7 +23,7 @@
   --radius: 0.75rem;
 }
 
-/* Night Mode: follows the system theme until the floor lamp is used */
+/* Night Mode: follows the visitor's local time until the floor lamp is used */
 :root[data-theme='dark'] {
   --color-background: #1b1c20;
   --color-surface: #27282d;

@@ -118,7 +118,8 @@ The workstation has exactly three interactive features:
 
 -   Clicking/tapping the floor lamp toggles between Light Mode and Night
     Mode.
--   The site and lamp start in the visitor's system theme and follow it
+-   The site and lamp start from the visitor's local time (Light Mode
+    7am to 7pm, Night Mode otherwise) and follow it
     until they use the lamp.
 -   Light Mode: bright scene background, normal ambient lighting and
     visibly unlit floor lamp.
@@ -128,7 +129,7 @@ The workstation has exactly three interactive features:
 -   Use a smooth, brief transition.
 -   Preserve enough visibility and contrast to recognize and interact
     with the scene.
--   Keep this a simple two-state toggle; no schedules or additional
+-   Keep this a simple two-state toggle; no other schedules or
     lighting presets.
 
 ### Explicit restrictions

@@ -233,9 +233,10 @@ Suggested accessible label: `Listen to my latest mix`.
 -   The transition should be smooth and visually clear, but brief.
 -   The lamp should visibly change state (emissive shade or bulb, plus
     appropriate scene lighting).
--   Keep this as a simple two-state toggle; do not add a time-of-day
-    system, automatic scheduling or complex lighting controls.
--   Start in the visitor's system theme (lamp on for dark) and follow it
+-   Keep this as a simple two-state toggle; apart from the starting
+    mode below, no time-of-day system or complex lighting controls.
+-   Start from the visitor's local time (Light Mode 7am to 7pm, Night
+    Mode with the lamp on otherwise) and follow it
     until they use the lamp.
 
 Suggested accessible label: `Toggle light and night mode`.

@@ -273,7 +273,7 @@ Suggested accessible label: `Listen to my latest mix`.
 
 **Behavior** 1. Clicking/tapping the floor lamp toggles between Light
 Mode and Night Mode. 2. The initial mode matches the visitor's
-system theme. Light Mode: - Bright scene background. - Normal ambient/environment
+local time (light 7am to 7pm). Light Mode: - Bright scene background. - Normal ambient/environment
 lighting. - Floor lamp is visibly off. 3. Night Mode: - Switch
 the whole website to its dark theme. - Swap in the lit lamp model. - Turn on the floor lamp. - Create a
 warm, localized pool of light around the desk and Coco. - Preserve
@@ -290,7 +290,7 @@ storage. - Provide a normal HTML button/control with an accessible label
 and clear state. - Respect `prefers-reduced-motion` by making the
 transition immediate or substantially shorter.
 
-**Acceptance criteria** - The initial mode matches the system theme. - Clicking/tapping
+**Acceptance criteria** - The initial mode matches the visitor's local time. - Clicking/tapping
 the lamp reliably switches between Light Mode and Night Mode. - Lamp
 appearance and overall scene lighting remain synchronized. - Both modes
 preserve legibility and usability. - Transition is smooth and does not
@@ -380,7 +380,7 @@ full navigation game, physics or unnecessary controls.
 -   [ ] Coco interaction works or falls back gracefully.
 -   [ ] DJ mix plays, pauses, seeks and stops correctly.
 -   [ ] DJ jog wheels animate only while audio is playing.
--   [ ] The initial mode matches the system theme.
+-   [ ] The initial mode matches the visitor's local time.
 -   [ ] Lamp toggle switches correctly between Light Mode and Night
     Mode.
 -   [ ] Lamp appearance and scene lighting stay synchronized.

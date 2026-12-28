@@ -9,7 +9,7 @@ import { Sections } from './components/Sections'
 import { Workstation } from './components/workstation/Workstation'
 import { isSectionId } from './data/sections'
 import type { SectionId } from './data/sections'
-import { useSystemDark } from './hooks/useSystemDark'
+import { useLocalNight } from './hooks/useLocalNight'
 import { listenForClicks } from './sounds'
 
 function sectionFromUrl() {
@@ -22,10 +22,10 @@ function scrollToSections() {
 }
 
 function App() {
-  // Follows the visitor's system theme until they use the lamp
-  const systemDark = useSystemDark()
+  // Follows the visitor's local time until they use the lamp
+  const localNight = useLocalNight()
   const [chosenDark, setChosenDark] = useState<boolean | null>(null)
-  const dark = chosenDark ?? systemDark
+  const dark = chosenDark ?? localNight
   const [section, setSection] = useState<SectionId>(() => sectionFromUrl() ?? 'projects')
   const toggleTheme = useCallback(() => setChosenDark(!dark), [dark])
 
