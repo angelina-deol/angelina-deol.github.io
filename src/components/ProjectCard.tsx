@@ -17,7 +17,7 @@ const demos: Record<string, ComponentType<{ playing: boolean; onTakeOver: () => 
 }
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { id, name, summary, tags, screenshot, github, live, placeholder } = project
+  const { id, name, summary, tags, screenshot, github, live } = project
   const Demo = demos[id]
   const reducedMotion = useReducedMotion()
   const [stageRef, onScreen] = useInView<HTMLDivElement>({ threshold: 0.35 })
@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const playing = onScreen && !paused && !reducedMotion && !showApp
 
   return (
-    <article id={id} className={placeholder ? 'project is-placeholder' : 'project'}>
+    <article id={id} className="project">
       {Demo && (
         <div ref={stageRef} className={`stage stage-${id}`}>
           <div className="stage-content">
@@ -86,7 +86,6 @@ export function ProjectCard({ project }: { project: Project }) {
           )}
         </div>
         <p className="project-summary">{summary}</p>
-        {placeholder && <p className="meta">In progress. Full write-up coming soon.</p>}
       </div>
     </article>
   )

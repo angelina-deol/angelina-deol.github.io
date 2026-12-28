@@ -8,8 +8,6 @@ export type Project = {
   screenshot?: { src: string; alt: string }
   github?: string
   live?: string
-  /** Marks an entry whose details have not been supplied yet. */
-  placeholder?: boolean
 }
 
 // Sources of truth: public/resume/Angelina_Deol_Resume.pdf and each project's README.
@@ -57,13 +55,5 @@ export const projects: Project[] = [
     },
     github: 'https://github.com/angelina-deol/Aurivo',
     live: 'https://aurivo-ai.vercel.app/',
-  },
-  {
-    // TODO(Angelina): add tagline, tags, screenshot and links.
-    id: 'soundcheck',
-    name: 'SoundCheck',
-    summary: 'An accessibility-focused project on hearing-aid diagnostics.',
-    tags: [],
-    placeholder: true,
   },
 ]

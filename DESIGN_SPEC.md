@@ -308,22 +308,18 @@ There is no "Selected work" heading and no skill filter.
 -   Aurivo: a waveform sweeps into a spectrogram with model attention.
 -   InterviewOS: a line of the candidate's own material becomes an
     interview question, across its three modes.
--   SoundCheck: compact placeholder until its details are supplied.
 -   Reduced motion: no autoplay or entrance movement, same content.
 
 ### Selected work
 
-Order: ClearAid, Beyond the Audiogram, InterviewOS, Aurivo, SoundCheck. Each card shows only the demo
+Order: ClearAid, Beyond the Audiogram, InterviewOS, Aurivo. Each card shows only the demo
 stage, the project name with its major technologies as translucent
 tags, a one-line tagline, and the live demo and GitHub links where available. A whole card fits on one screen.
 
 Prioritize projects with meaningful engineering substance. Do not imply
 that every project is production-ready or deployed if it is not.
 
-Potential projects to consider: - **SoundCheck** --- hearing-aid
-diagnostics / accessibility-focused project. Use only claims and
-features that are actually implemented; clearly distinguish planned
-features from working functionality. - **Aurivo** --- voice deepfake
+Potential projects to consider: - **Aurivo** --- voice deepfake
 detection. - **InterviewOS** --- personalized interview simulator. -
 **Distributed Systems Learning Game / Cat Café** --- game-based
 explanation of distributed systems. - Other projects can be added or
@@ -467,7 +463,6 @@ split every object into a separate file unnecessarily.
 -   Do not mention Boston Bioprocess.
 -   Avoid exaggerated claims such as "expert", "industry-leading" or
     "revolutionary".
--   Do not describe planned SoundCheck features as already implemented.
 -   Use concise, natural copy rather than generic AI-generated portfolio
     language.
 -   Make the engineering work easy to evaluate: explain the problem,
