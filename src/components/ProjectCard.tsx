@@ -5,12 +5,14 @@ import { useInView } from '../hooks/useInView'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { Tags } from './Tags'
 import { AurivoDemo } from './widgets/AurivoDemo'
+import { ClearAidDemo } from './widgets/ClearAidDemo'
 import { FindingsDemo } from './widgets/FindingsDemo'
 import { InterviewDemo } from './widgets/InterviewDemo'
 
 const demos: Record<string, ComponentType<{ playing: boolean; onTakeOver: () => void }>> = {
   audiogram: FindingsDemo,
   aurivo: AurivoDemo,
+  clearaid: ClearAidDemo,
   interviewos: InterviewDemo,
 }
 

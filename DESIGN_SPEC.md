@@ -300,6 +300,8 @@ There is no "Selected work" heading and no skill filter.
 -   Demos are labelled as illustrations and never imply real results.
     Beyond the Audiogram is the exception: it shows the study's real
     results, taken from its `outputs/results.json`.
+-   ClearAid: a short session records as a waveform, becomes the app's
+    layered frequency graph, then a synopsis of what was measured.
 -   Beyond the Audiogram: a data study with no app, so its stage has a
     single "Findings" view stepping through three conclusions.
 -   Aurivo: a waveform sweeps into a spectrogram with model attention.
@@ -310,7 +312,7 @@ There is no "Selected work" heading and no skill filter.
 
 ### Selected work
 
-Order: Beyond the Audiogram, InterviewOS, Aurivo, SoundCheck. Each card shows only the demo
+Order: ClearAid, Beyond the Audiogram, InterviewOS, Aurivo, SoundCheck. Each card shows only the demo
 stage, the project name with its major technologies as translucent
 tags, a one-line tagline, and the live demo and GitHub links where available. A whole card fits on one screen.
 

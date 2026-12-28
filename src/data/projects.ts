@@ -15,6 +15,18 @@ export type Project = {
 // Sources of truth: public/resume/Angelina_Deol_Resume.pdf and each project's README.
 export const projects: Project[] = [
   {
+    id: 'clearaid',
+    name: 'ClearAid',
+    summary: 'Turns a hard listening situation into a sound picture you can take to your audiologist.',
+    tags: ['React', 'TypeScript', 'Web Audio', 'IndexedDB'],
+    screenshot: {
+      src: '/images/projects/clearaid.jpg',
+      alt: 'ClearAid soundscape postcard: a test recording drawn as layered frequency bands over time',
+    },
+    github: 'https://github.com/angelina-deol/ClearAid',
+    live: 'https://clear-aid-theta.vercel.app/',
+  },
+  {
     // A data study with no app, so its stage shows findings only.
     id: 'audiogram',
     name: 'Beyond the Audiogram',
